@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FormFillUp — Assam Picnic Permission Form (Bilingual)</title>
+  <title>FormFillUp — Picnic Form (বনভোজৰ আবেদনপত্ৰ)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,264 +13,541 @@
   <style>
     :root {
       --font-main: "Noto Sans", "Noto Sans Bengali", sans-serif;
-      --border: #000000;
-      --bg-ui: #f4f4f4;
-      --bg-paper: #ffffff;
-      --muted: #444444;
+      --bg-page: #f4f5f7;
+      --surface: #ffffff;
+      --ink: #000000;
+      --muted: #555555;
+      --border: #d0d5dd;
+      --border-strong: #000000;
       --error: #b00020;
+      --error-bg: #fff5f5;
+      --accent: #111111;
+      --disabled: #999999;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
+    html,
     body {
       margin: 0;
+      padding: 0;
       font-family: var(--font-main);
-      background: var(--bg-ui);
-      color: #000;
-      line-height: 1.38;
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.42;
+      overflow-x: hidden;
     }
 
-    /* ---------- Top App Toolbar (Hidden in Print) ---------- */
-    .app-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #111;
-      color: #fff;
-      padding: 10px 16px;
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       PAGE 1: MOBILE-FIRST LANDING / FORM SCREEN
+       ============================================================ */
+    #page1 {
+      min-height: 100vh;
+      padding: 16px 14px 36px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid #000;
     }
 
-    .app-toolbar .brand {
+    .form-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 20px 16px 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-header {
+      text-align: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-header h1 {
+      margin: 0;
+      font-size: 20px;
       font-weight: 700;
-      font-size: 15px;
       letter-spacing: 0.2px;
     }
 
-    .app-toolbar .brand span {
-      font-weight: 400;
-      color: #ccc;
-      font-size: 12px;
-      margin-left: 8px;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      font-family: var(--font-main);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border: 1px solid #000;
-      cursor: pointer;
-      background: #fff;
-      color: #000;
-      border-radius: 3px;
-      transition: background 0.15s ease;
-    }
-
-    .btn:hover {
-      background: #e9e9e9;
-    }
-
-    .btn-primary {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: #fff;
-      border-color: #666;
-    }
-
-    .btn-secondary:hover {
-      background: #222;
-    }
-
-    .btn-danger {
-      padding: 4px 8px;
-      font-size: 12px;
-      border-color: #000;
-      background: #fff;
-    }
-
-    /* ---------- Workspace Layout ---------- */
-    .workspace {
-      max-width: 1280px;
-      margin: 18px auto;
-      padding: 0 16px 40px;
-      display: grid;
-      grid-template-columns: 400px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 1024px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ---------- Editor Panel (Hidden in Print) ---------- */
-    .editor-panel {
-      background: #fff;
-      border: 1px solid #000;
-      padding: 16px;
-      max-height: calc(100vh - 86px);
-      overflow-y: auto;
-      position: sticky;
-      top: 66px;
-    }
-
-    @media (max-width: 1024px) {
-      .editor-panel {
-        position: static;
-        max-height: none;
-      }
-    }
-
-    .editor-panel h2 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      border-bottom: 1px solid #000;
-      padding-bottom: 6px;
-    }
-
-    .editor-group {
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed #aaa;
-    }
-
-    .editor-group:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-    }
-
-    .editor-group h3 {
-      margin: 0 0 8px;
-      font-size: 12.5px;
+    .form-header .as-header {
+      margin: 3px 0 0;
+      font-size: 18px;
       font-weight: 700;
     }
 
+    .form-header .brand-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: 14px;
+      font-weight: 700;
+      background: #f0f0f0;
+      border: 1px solid var(--ink);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading .as-sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
     .field {
-      margin-bottom: 9px;
+      margin-bottom: 14px;
     }
 
     .field label {
       display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      margin-bottom: 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
 
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      font-family: var(--font-main);
+    .field label .as-lbl {
+      font-weight: 500;
       font-size: 12.5px;
-      padding: 6px 8px;
-      border: 1px solid #333;
+      color: #222;
+      margin-left: 4px;
+    }
+
+    .field label .req {
+      color: var(--error);
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      font-family: var(--font-main);
+      font-size: 15px;
+      padding: 10px 12px;
+      border: 1.5px solid #444;
+      border-radius: 6px;
       background: #fff;
       color: #000;
-      border-radius: 2px;
+      transition: border-color 0.15s ease;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: 2px solid #000;
-      outline-offset: 0;
+    .field input:focus {
+      outline: none;
+      border-color: #000;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15);
     }
 
     .field input.invalid {
       border-color: var(--error);
-      background: #fff5f5;
+      background: var(--error-bg);
+    }
+
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .error-msg {
       display: none;
       color: var(--error);
-      font-size: 11px;
-      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 4px;
     }
 
     .error-msg.visible {
       display: block;
     }
 
-    .row-2 {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr;
+      gap: 0;
     }
 
-    .participant-card {
-      border: 1px solid #888;
-      padding: 8px;
-      margin-bottom: 8px;
+    @media (min-width: 520px) {
+      .form-card {
+        padding: 24px 24px 26px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    /* SOP Agreement Box */
+    .sop-gate-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 12px;
       background: #fafafa;
+      margin: 16px 0 18px;
     }
 
-    .participant-card-head {
+    .sop-instruction {
+      font-size: 12px;
+      color: #222;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .btn-read-sop {
+      width: 100%;
+      min-height: 44px;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      background: #fff;
+      color: #000;
+      border: 1.5px solid #000;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-read-sop:active {
+      background: #e9e9e9;
+    }
+
+    .btn-read-sop.completed {
+      background: #111;
+      color: #fff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row.disabled {
+      color: #777;
+      cursor: not-allowed;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #000;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row .as-chk {
+      display: block;
+      font-weight: 500;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .btn-generate {
+      width: 100%;
+      min-height: 50px;
+      font-family: var(--font-main);
+      font-size: 15.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      background: #000;
+      color: #fff;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-generate:disabled {
+      background: var(--disabled);
+      color: #f4f4f4;
+      cursor: not-allowed;
+    }
+
+    .btn-generate:not(:disabled):active {
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       SOP SCROLL-TO-AGREE MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 12px 14px;
+      border-bottom: 1.5px solid #000;
+      background: #f5f5f5;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
-      font-size: 11.5px;
+      gap: 8px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 15px;
       font-weight: 700;
     }
 
-    .validation-banner {
-      display: none;
-      border: 1px solid var(--error);
-      background: #fff5f5;
-      color: var(--error);
-      padding: 8px 10px;
+    .modal-close {
+      min-width: 34px;
+      min-height: 34px;
+      border: 1px solid #000;
+      background: #fff;
+      color: #000;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .modal-scroll-notice {
+      padding: 8px 14px;
       font-size: 12px;
-      margin-bottom: 12px;
       font-weight: 600;
+      background: #fff8e1;
+      border-bottom: 1px solid #ccc;
+      color: #000;
     }
 
-    .validation-banner.visible {
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 13px;
+      flex: 1;
+    }
+
+    .modal-sop-list {
+      margin: 0 0 14px;
+      padding-left: 18px;
+    }
+
+    .modal-sop-list li {
+      margin-bottom: 10px;
+    }
+
+    .modal-sop-list .as-rule {
       display: block;
+      font-size: 12.2px;
+      color: #222;
+      margin-top: 2px;
     }
 
-    /* ---------- A4 Document Preview ---------- */
-    .preview-shell {
+    .modal-public-info {
+      border: 1.5px solid #000;
+      padding: 10px 12px;
+      background: #f9f9f9;
+      font-size: 12.5px;
+    }
+
+    .modal-public-info h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 3px;
+    }
+
+    .modal-footer {
+      padding: 12px 14px;
+      border-top: 1.5px solid #000;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-modal-confirm {
+      width: 100%;
+      min-height: 44px;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-modal-confirm:disabled {
+      background: var(--disabled);
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       PAGE 2: DEDICATED PDF PREVIEW SCREEN
+       ============================================================ */
+    #page2 {
+      min-height: 100vh;
+      background: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111;
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #000;
+    }
+
+    .btn-back {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: #fff;
+      border: 1px solid #888;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .preview-topbar-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .preview-actions-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-top: 1.5px solid #000;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 720px) {
+      .preview-actions-bar {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+      }
+      .preview-actions-bar .btn-action {
+        min-width: 210px;
+      }
+    }
+
+    .btn-action {
+      min-height: 46px;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-save {
+      background: #000;
+      color: #fff;
+      border: 1.5px solid #000;
+    }
+
+    .btn-share {
+      background: #fff;
+      color: #000;
+      border: 1.5px solid #000;
+    }
+
+    .preview-tip {
+      text-align: center;
+      font-size: 11.5px;
+      color: #222;
+      background: #f8f9fa;
+      padding: 6px 10px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .preview-viewport {
+      flex: 1;
+      padding: 14px 10px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Wrapper scales the A4 width smoothly on narrow mobile screens */
+    .a4-scale-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
     }
 
     .a4-document {
       width: 210mm;
-      max-width: 100%;
-      background: var(--bg-paper);
-      color: #000;
-      border: 1px solid #000;
-      padding: 14mm 12mm 16mm 12mm;
-      font-size: 10pt;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 12mm 12mm 14mm 12mm;
+      font-family: var(--font-main);
+      font-size: 9.8pt;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.14);
+      transform-origin: top center;
     }
 
+    /* Preview ONLY: strictly hide any visual footer cues on screen */
     .doc-header {
       text-align: center;
       border-bottom: 2px solid #000;
@@ -294,17 +571,17 @@
 
     .doc-header .subtitle {
       margin: 4px 0 0;
-      font-size: 8.8pt;
+      font-size: 8.6pt;
       color: #111;
     }
 
-    .section-block {
-      margin-bottom: 12px;
+    .pdf-section {
+      margin-bottom: 11px;
       page-break-inside: auto;
     }
 
-    .section-title {
-      font-size: 10.2pt;
+    .pdf-section-title {
+      font-size: 9.8pt;
       font-weight: 700;
       border: 1px solid #000;
       border-bottom: none;
@@ -325,7 +602,7 @@
       border: 1px solid #000;
       padding: 5px 7px;
       vertical-align: top;
-      font-size: 9.2pt;
+      font-size: 9pt;
       word-wrap: break-word;
     }
 
@@ -341,19 +618,41 @@
     }
 
     .label-col {
-      width: 36%;
+      width: 38%;
       font-weight: 600;
     }
 
     .as-text {
       display: block;
-      font-size: 8.6pt;
+      font-size: 8.4pt;
       font-weight: 400;
       margin-top: 1px;
     }
 
     .blank-row td {
       height: 24px;
+    }
+
+    .declaration-box {
+      border: 1px solid #000;
+      border-top: none;
+      padding: 8px 10px;
+      font-size: 8.9pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .tick-box {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1px solid #000;
+      text-align: center;
+      line-height: 11px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 5px;
+      vertical-align: middle;
     }
 
     .signature-grid {
@@ -369,27 +668,24 @@
       padding: 8px;
       width: 50%;
       vertical-align: bottom;
-      height: 68px;
-      font-size: 8.8pt;
+      height: 62px;
+      font-size: 8.7pt;
     }
 
     .office-use {
       border: 1px solid #000;
       padding: 8px 10px;
-      font-size: 9pt;
+      font-size: 8.8pt;
+      margin-top: 10px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
-    .office-use-line {
-      margin: 6px 0;
-    }
-
-    /* ---------- SOP Separate Page ---------- */
+    /* Separate SOP Pages */
     .sop-page-break {
       page-break-before: always;
       break-before: page;
-      margin-top: 24px;
+      margin-top: 22px;
       padding-top: 14px;
       border-top: 2px dashed #666;
     }
@@ -397,7 +693,7 @@
     .sop-list {
       margin: 8px 0 12px;
       padding-left: 18px;
-      font-size: 9.2pt;
+      font-size: 9pt;
     }
 
     .sop-list li {
@@ -408,81 +704,105 @@
 
     .sop-list .as-rule {
       display: block;
-      font-size: 8.8pt;
-      margin-top: 2px;
+      font-size: 8.6pt;
+      margin-top: 1px;
     }
 
     .public-info-box {
       border: 1.5px solid #000;
       padding: 10px 12px;
       margin-top: 12px;
-      font-size: 9pt;
+      font-size: 8.9pt;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
     .public-info-box h3 {
       margin: 0 0 6px;
-      font-size: 10pt;
+      font-size: 9.8pt;
       text-transform: uppercase;
       border-bottom: 1px solid #000;
       padding-bottom: 3px;
     }
 
-    .preview-note {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
+    /* Toast feedback for Share fallback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
-    /* ---------- Print Rules (A4 Monochrome + Page Footer) ---------- */
+    /* ============================================================
+       PRINT / DOWNLOADED A4 PDF RULES (WITH REDUCED FOOTER)
+       ============================================================ */
     @page {
       size: A4 portrait;
-      margin: 12mm 12mm 16mm 12mm;
+      margin: 12mm 12mm 15mm 12mm;
 
       @bottom-left {
         content: "Downloaded from FormFillUp";
         font-family: "Noto Sans", "Noto Sans Bengali", sans-serif;
-        font-size: 8pt;
+        font-size: 7.5pt;
         color: #000;
       }
 
       @bottom-right {
         content: "Page " counter(page);
         font-family: "Noto Sans", "Noto Sans Bengali", sans-serif;
-        font-size: 8pt;
+        font-size: 7.5pt;
         color: #000;
       }
     }
 
     @media print {
+      html,
       body {
         background: #fff !important;
         margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
       }
 
-      .app-toolbar,
-      .editor-panel,
-      .preview-note {
+      #page1,
+      #sopModal,
+      .preview-topbar,
+      .preview-tip,
+      .preview-actions-bar,
+      .toast {
         display: none !important;
       }
 
-      .workspace {
+      #page2 {
         display: block !important;
-        max-width: none !important;
-        margin: 0 !important;
+        background: #fff !important;
+      }
+
+      .preview-viewport {
+        display: block !important;
         padding: 0 !important;
       }
 
-      .preview-shell {
+      .a4-scale-container {
         display: block !important;
+        height: auto !important;
       }
 
       .a4-document {
         width: 100% !important;
         border: none !important;
+        box-shadow: none !important;
         padding: 0 !important;
         margin: 0 !important;
+        transform: none !important;
       }
 
       .sop-page-break {
@@ -491,7 +811,7 @@
         border-top: none !important;
       }
 
-      .section-title,
+      .pdf-section-title,
       table.form-table th {
         background: #efefef !important;
         -webkit-print-color-adjust: exact;
@@ -501,385 +821,519 @@
   </style>
 </head>
 <body>
-  <header class="app-toolbar">
-    <div class="brand">
-      FormFillUp <span>Assam Picnic Permission Form (Bilingual A4)</span>
+  <!-- ============================================================
+       PAGE 1: PICNIC APPLICATION FORM (SHOWN ON LOAD)
+       ============================================================ -->
+  <main id="page1">
+    <div class="form-card">
+      <header class="form-header">
+        <h1>Picnic Form</h1>
+        <div class="as-header">বনভোজৰ আবেদনপত্ৰ</div>
+        <div class="brand-tag">FormFillUp • Assam Bilingual A4 PDF</div>
+      </header>
+
+      <div class="section-heading">
+        A. Applicant / Group Leader / Organizer
+        <span class="as-sub">আবেদনকাৰী / দলপতি / আয়োজক</span>
+      </div>
+
+      <form id="picnicForm" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="firstName">
+              First Name <span class="req">*</span>
+              <span class="as-lbl">(প্ৰথম নাম)</span>
+            </label>
+            <input
+              type="text"
+              id="firstName"
+              placeholder="e.g. Partho"
+              autocomplete="given-name"
+              required
+            />
+            <div class="hint-text">Min 3 letters only. No numbers or symbols.</div>
+            <div class="error-msg" id="err-firstName"></div>
+          </div>
+
+          <div class="field">
+            <label for="lastName">
+              Last Name <span class="req">*</span>
+              <span class="as-lbl">(উপাধি / শেষ নাম)</span>
+            </label>
+            <input
+              type="text"
+              id="lastName"
+              placeholder="e.g. Protim Borthakur"
+              autocomplete="family-name"
+              required
+            />
+            <div class="hint-text">Letters &amp; single spaces only (min 3 letters).</div>
+            <div class="error-msg" id="err-lastName"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="totalParticipants">
+            Total Number of Participants <span class="req">*</span>
+            <span class="as-lbl">(মুঠ অংশগ্ৰহণকাৰীৰ সংখ্যা)</span>
+          </label>
+          <input
+            type="number"
+            id="totalParticipants"
+            min="1"
+            max="500"
+            inputmode="numeric"
+            placeholder="e.g. 15"
+            required
+          />
+          <div class="hint-text">
+            PDF will include this exact number of numbered rows + 2 blank extra write-in rows.
+          </div>
+          <div class="error-msg" id="err-totalParticipants"></div>
+        </div>
+
+        <div class="field">
+          <label for="vehicleNumber">
+            Vehicle Number <span class="req">*</span>
+            <span class="as-lbl">(বাহনৰ নম্বৰ)</span>
+          </label>
+          <input
+            type="text"
+            id="vehicleNumber"
+            placeholder="e.g. AS-06-AB-1234"
+            required
+          />
+          <div class="hint-text">Enter registration number (or count &amp; numbers if multiple).</div>
+          <div class="error-msg" id="err-vehicleNumber"></div>
+        </div>
+
+        <!-- SOP Scroll-to-Agree Gate -->
+        <div class="sop-gate-box">
+          <p class="sop-instruction">
+            <strong>Required:</strong> Tap the button below and <strong>scroll down through the SOP (Rules 1–10 &amp; Public Information)</strong> to enable the agreement tick box.
+          </p>
+          <button type="button" class="btn-read-sop" id="openSopBtn">
+            Read SOP, Rules &amp; Regulations (নীতি-নিৰ্দেশনা পঢ়ক)
+          </button>
+
+          <label class="checkbox-row disabled" id="sopCheckboxLabel" for="sopAgree">
+            <input type="checkbox" id="sopAgree" disabled />
+            <span>
+              I have read and agree to the SOP, Rules and Regulations
+              <span class="as-chk">মই মানক কাৰ্যপ্ৰণালী (SOP), নিয়ম আৰু নিৰ্দেশনাৱলী পঢ়িছোঁ আৰু মানি ল’বলৈ সন্মত।</span>
+            </span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-generate" id="generatePdfBtn" disabled>
+          Generate PDF
+        </button>
+      </form>
     </div>
-    <div class="toolbar-actions">
-      <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
-      <button type="button" class="btn btn-primary" id="printBtn">Export / Print A4 PDF</button>
-    </div>
-  </header>
+  </main>
 
-  <main class="workspace">
-    <!-- Left Editor Panel -->
-    <aside class="editor-panel" aria-label="Form Input Panel">
-      <h2>Fill Form Details</h2>
-      <div id="validationBanner" class="validation-banner"></div>
+  <!-- ============================================================
+       SOP SCROLL-TO-AGREE MODAL
+       ============================================================ -->
+  <div id="sopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sopModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="sopModalTitle">SOP, Rules &amp; Regulations (SOP আৰু নিয়ম)</h2>
+        <button type="button" class="modal-close" id="closeSopModalBtn" aria-label="Close SOP">&times;</button>
+      </div>
+      <div class="modal-scroll-notice" id="scrollNotice">
+        Please scroll down to the bottom of Rules 1–10 &amp; Public Information to unlock the agreement button.
+      </div>
+      <div class="modal-body" id="sopScrollBody">
+        <ol class="modal-sop-list">
+          <li>
+            <strong>Prior Written Permission:</strong> Picnic organizers must obtain prior permission from the competent local authority / police station before the scheduled date.
+            <span class="as-rule">বনভোজ আয়োজনৰ পূৰ্বে সংশ্লিষ্ট কৰ্তৃপক্ষ / আৰক্ষী থানাৰ পৰা আগতীয়া লিখিত অনুমতি লোৱাটো বাধ্যতামূলক।</span>
+          </li>
+          <li>
+            <strong>Valid Participant List:</strong> Maintain an accurate list of all participants with valid contact numbers and carry a copy at the venue.
+            <span class="as-rule">সকলো অংশগ্ৰহণকাৰীৰ সঠিক নাম আৰু ফোন নম্বৰৰ তালিকা বনভোজস্থলীত লগত ৰাখিব লাগিব।</span>
+          </li>
+          <li>
+            <strong>Noise &amp; Loudspeaker Limits:</strong> Sound systems/DJs must strictly adhere to permissible decibel limits and be turned off before the prescribed cut-off time.
+            <span class="as-rule">শব্দযন্ত্ৰ / ডিজে নিৰ্ধাৰিত ডেচিবেল সীমাৰ ভিতৰত ব্যৱহাৰ কৰিব লাগিব আৰু সময়সীমাৰ পূৰ্বে বন্ধ কৰিব লাগিব।</span>
+          </li>
+          <li>
+            <strong>Prohibition of Intoxicants:</strong> Consumption of alcohol or any banned narcotic substances at public picnic spots is strictly prohibited.
+            <span class="as-rule">ৰাজহুৱা বনভোজস্থলীত সুৰা বা যিকোনো নিষিদ্ধ নিচাজাতীয় দ্ৰব্য সেৱন কঠোৰভাৱে নিষিদ্ধ।</span>
+          </li>
+          <li>
+            <strong>No Single-Use Plastic &amp; Littering:</strong> Organizers must ensure zero littering, avoid single-use plastics, and properly dispose of all waste in designated bins.
+            <span class="as-rule">একবাৰ ব্যৱহাৰযোগ্য প্লাষ্টিক পৰিহাৰ কৰিব লাগিব আৰু আৱৰ্জনাসমূহ নিৰ্ধাৰিত ডাষ্টবিনত পেলাব লাগিব।</span>
+          </li>
+          <li>
+            <strong>Road &amp; Vehicle Safety:</strong> Vehicles must carry valid registration, fitness, and insurance documents. Overloading and reckless driving are strictly barred.
+            <span class="as-rule">বাহনসমূহৰ বৈধ নথিপত্ৰ থাকিব লাগিব। অতিৰিক্ত যাত্ৰী উঠোৱা আৰু বিপজ্জনকভাৱে গাড়ী চলোৱা নিষিদ্ধ।</span>
+          </li>
+          <li>
+            <strong>Water Body &amp; Forest Safety:</strong> Avoid entering deep or restricted water bodies and do not disturb wildlife or light open fires in forest zones.
+            <span class="as-rule">গভীৰ বা নিষিদ্ধ জলাশয়ত নামিব নালাগে আৰু বন্যপ্ৰাণীৰ ক্ষতি বা অৰণ্যত জুই জ্বলোৱা নিষিদ্ধ।</span>
+          </li>
+          <li>
+            <strong>Emergency Readiness:</strong> Keep a basic first-aid kit and note the contact numbers of the nearest police station, ambulance, and fire service.
+            <span class="as-rule">প্ৰাথমিক চিকিৎসাৰ সঁজুলি লগত ৰাখিব আৰু ওচৰৰ আৰক্ষী থানা, এম্বুলেন্স আৰু অগ্নিনিৰ্বাপক বাহিনীৰ নম্বৰ সংৰক্ষণ কৰিব।</span>
+          </li>
+          <li>
+            <strong>Time Adherence:</strong> Vacate the picnic spot promptly before sunset or the time limit mentioned in the permission letter.
+            <span class="as-rule">সূৰ্যাস্তৰ পূৰ্বে বা অনুমতি পত্ৰত উল্লেখ কৰা সময়সীমাৰ ভিতৰত বনভোজস্থলী ত্যাগ কৰিব লাগিব।</span>
+          </li>
+          <li>
+            <strong>Liability &amp; Compliance:</strong> The organizer shall be held responsible for any violation of law, public nuisance, or damage to public/private property.
+            <span class="as-rule">আইন উলংঘন, ৰাজহুৱা অসুবিধা বা সম্পত্তিৰ ক্ষতি হ’লে আয়োজক দায়ী থাকিব।</span>
+          </li>
+        </ol>
 
-      <div class="editor-group">
-        <h3>Section A: Applicant / Organizer Details</h3>
-        <div class="row-2">
-          <div class="field">
-            <label for="orgFirstName">First Name * (min 3 letters)</label>
-            <input type="text" id="orgFirstName" placeholder="e.g. Partho" autocomplete="given-name" />
-            <div class="error-msg" id="err-orgFirstName"></div>
-          </div>
-          <div class="field">
-            <label for="orgLastName">Last Name * (letters + single spaces)</label>
-            <input type="text" id="orgLastName" placeholder="e.g. Protim Borthakur" autocomplete="family-name" />
-            <div class="error-msg" id="err-orgLastName"></div>
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="orgPhone">Mobile Number</label>
-            <input type="tel" id="orgPhone" placeholder="10-digit number" />
-          </div>
-          <div class="field">
-            <label for="orgIdProof">ID Type & Number</label>
-            <input type="text" id="orgIdProof" placeholder="e.g. Aadhaar / Voter ID" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="orgAddress">Full Address</label>
-          <textarea id="orgAddress" rows="2" placeholder="Village/Town, P.O., P.S., District, PIN"></textarea>
+        <div class="modal-public-info">
+          <h3>Public Information (ৰাজহুৱা জাননী)</h3>
+          <p style="margin: 0 0 6px;">
+            This form is prepared for convenient browser filling prior to submission to local authorities. Approval is solely at the discretion of the concerned District Administration / Police Station. Carry a printed copy of the approved permission along with valid photo ID during travel.
+          </p>
+          <p style="margin: 0;">
+            স্থানীয় কৰ্তৃপক্ষৰ ওচৰত দাখিল কৰাৰ পূৰ্বে সুবিধাৰ বাবে এই প্ৰপত্ৰখন প্ৰস্তুত কৰা হৈছে। অনুমতি প্ৰদান সম্পূৰ্ণৰূপে সংশ্লিষ্ট জিলা প্ৰশাসন / আৰক্ষী থানাৰ সিদ্ধান্তৰ ওপৰত নিৰ্ভৰশীল। যাত্ৰাৰ সময়ত অনুমোদিত অনুমতি পত্ৰৰ ছপা কপি আৰু বৈধ পৰিচয় পত্ৰ লগত ৰাখিব।
+          </p>
         </div>
       </div>
-
-      <div class="editor-group">
-        <h3>Section B: Picnic & Venue Details</h3>
-        <div class="row-2">
-          <div class="field">
-            <label for="picnicDate">Date of Picnic</label>
-            <input type="date" id="picnicDate" />
-          </div>
-          <div class="field">
-            <label for="picnicTime">Time Window</label>
-            <input type="text" id="picnicTime" placeholder="e.g. 8:00 AM – 4:00 PM" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="venueName">Picnic Spot / Venue Name & Location</label>
-          <input type="text" id="venueName" placeholder="Spot name, District" />
-        </div>
-        <div class="field">
-          <label for="policeStation">Nearest Police Station</label>
-          <input type="text" id="policeStation" placeholder="Police Station name" />
-        </div>
-      </div>
-
-      <div class="editor-group">
-        <h3>Section C: Transport & Sound System</h3>
-        <div class="row-2">
-          <div class="field">
-            <label for="vehicleType">Vehicle Type / Count</label>
-            <input type="text" id="vehicleType" placeholder="e.g. 1 Bus / 2 Vans" />
-          </div>
-          <div class="field">
-            <label for="vehicleReg">Registration Number(s)</label>
-            <input type="text" id="vehicleReg" placeholder="e.g. AS-06-XX-0000" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="driverName">Driver Name</label>
-            <input type="text" id="driverName" placeholder="Driver full name" />
-          </div>
-          <div class="field">
-            <label for="driverPhone">Driver Phone</label>
-            <input type="tel" id="driverPhone" placeholder="10-digit number" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="soundSystem">Sound System / DJ Used?</label>
-          <select id="soundSystem">
-            <option value="No">No (নহয়)</option>
-            <option value="Yes">Yes (হয় — within permissible dB limits)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="editor-group">
-        <h3>Section D: Participants (+2 Blank Rows Added on PDF)</h3>
-        <div id="participantsEditor"></div>
-        <button type="button" class="btn" id="addParticipantBtn" style="width: 100%; margin-top: 4px;">
-          + Add Participant
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-confirm" id="confirmSopReadBtn" disabled>
+          Scroll to bottom to unlock
         </button>
       </div>
-    </aside>
+    </div>
+  </div>
 
-    <!-- Right A4 Preview -->
-    <section class="preview-shell" aria-label="A4 Print Preview">
-      <div class="preview-note">
-        Live A4 Monochrome Preview — Footer (<strong>Downloaded from FormFillUp</strong> &amp; <strong>Page X</strong>) appears automatically on printed/exported PDF pages.
-      </div>
+  <!-- ============================================================
+       PAGE 2: PDF PREVIEW SCREEN (HIDDEN UNTIL "Generate PDF")
+       ============================================================ -->
+  <section id="page2" class="hidden" aria-label="PDF Preview Screen">
+    <header class="preview-topbar">
+      <button type="button" class="btn-back" id="backToFormBtn">← Back to Edit Form</button>
+      <div class="preview-topbar-title">A4 PDF Preview</div>
+    </header>
+    <div class="preview-tip">
+      For best PDF export: turn <strong>Headers &amp; footers OFF</strong>, <strong>Background graphics ON</strong>, and <strong>Scale 100%</strong>.
+    </div>
 
-      <article class="a4-document" id="printableDocument">
-        <div class="doc-header">
-          <h1>Application for Picnic Permission</h1>
-          <div class="assamese-title">বনভোজৰ অনুমতিৰ বাবে আবেদন পত্ৰ</div>
-          <div class="subtitle">
-            Bilingual Format (English &amp; Assamese) — Continuous Sections A–E &amp; Separate SOP Pages
+    <div class="preview-viewport">
+      <div class="a4-scale-container" id="a4ScaleContainer">
+        <article class="a4-document" id="a4Document">
+          <div class="doc-header">
+            <h1>Picnic Form</h1>
+            <div class="assamese-title">বনভোজৰ আবেদনপত্ৰ</div>
+            <div class="subtitle">
+              Application for Picnic Permission • Bilingual Format (English &amp; Assamese)
+            </div>
           </div>
-        </div>
 
-        <!-- Section A -->
-        <section class="section-block">
-          <div class="section-title">
-            Section A: Applicant / Organizer Details (আবেদনকাৰী / আয়োজকৰ বিৱৰণ)
-          </div>
-          <table class="form-table">
-            <tr>
-              <td class="label-col">
-                Full Name of Applicant / Organizer
-                <span class="as-text">আবেদনকাৰী / আয়োজকৰ সম্পূৰ্ণ নাম</span>
-              </td>
-              <td id="out-orgFullName">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Mobile Number
-                <span class="as-text">ম’বাইল নম্বৰ</span>
-              </td>
-              <td id="out-orgPhone">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                ID Proof Type &amp; Number
-                <span class="as-text">পৰিচয় পত্ৰৰ প্ৰকাৰ আৰু নম্বৰ</span>
-              </td>
-              <td id="out-orgIdProof">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Full Address
-                <span class="as-text">সম্পূৰ্ণ ঠিকনা</span>
-              </td>
-              <td id="out-orgAddress">—</td>
-            </tr>
-          </table>
-        </section>
-
-        <!-- Section B -->
-        <section class="section-block">
-          <div class="section-title">
-            Section B: Picnic &amp; Venue Details (বনভোজ আৰু স্থানৰ বিৱৰণ)
-          </div>
-          <table class="form-table">
-            <tr>
-              <td class="label-col">
-                Date &amp; Time of Picnic
-                <span class="as-text">বনভোজৰ তাৰিখ আৰু সময়</span>
-              </td>
-              <td id="out-picnicDateTime">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Picnic Spot / Venue Name
-                <span class="as-text">বনভোজস্থলী / স্থানৰ নাম</span>
-              </td>
-              <td id="out-venueName">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Jurisdictional Police Station
-                <span class="as-text">সংশ্লিষ্ট আৰক্ষী থানা</span>
-              </td>
-              <td id="out-policeStation">—</td>
-            </tr>
-          </table>
-        </section>
-
-        <!-- Section C -->
-        <section class="section-block">
-          <div class="section-title">
-            Section C: Transport &amp; Sound System (যান-বাহন আৰু শব্দযন্ত্ৰৰ বিৱৰণ)
-          </div>
-          <table class="form-table">
-            <tr>
-              <td class="label-col">
-                Vehicle Type &amp; Count
-                <span class="as-text">বাহনৰ প্ৰকাৰ আৰু সংখ্যা</span>
-              </td>
-              <td id="out-vehicleType">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Vehicle Registration Number(s)
-                <span class="as-text">বাহনৰ পঞ্জীয়ন নম্বৰ</span>
-              </td>
-              <td id="out-vehicleReg">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Driver Name &amp; Contact
-                <span class="as-text">চালকৰ নাম আৰু ফোন নম্বৰ</span>
-              </td>
-              <td id="out-driverInfo">—</td>
-            </tr>
-            <tr>
-              <td class="label-col">
-                Sound System / Loudspeaker
-                <span class="as-text">শব্দযন্ত্ৰ / লাউডস্পীকাৰ ব্যৱহাৰ</span>
-              </td>
-              <td id="out-soundSystem">No</td>
-            </tr>
-          </table>
-        </section>
-
-        <!-- Section D -->
-        <section class="section-block">
-          <div class="section-title">
-            Section D: List of Participants (অংশগ্ৰহণকাৰীসকলৰ তালিকা) — Total Saved: <span id="out-participantCount">0</span> (+2 blank write-in rows)
-          </div>
-          <table class="form-table">
-            <thead>
+          <!-- Section A -->
+          <section class="pdf-section">
+            <div class="pdf-section-title">
+              A. Applicant / Group Leader / Organizer (আবেদনকাৰী / দলপতি / আয়োজক)
+            </div>
+            <table class="form-table">
               <tr>
-                <th style="width: 10%;">Sl.<span class="as-text">ক্ৰমিক</span></th>
-                <th style="width: 44%;">Full Name<span class="as-text">সম্পূৰ্ণ নাম</span></th>
-                <th style="width: 14%;">Age / Gender<span class="as-text">বয়স / লিংগ</span></th>
-                <th style="width: 32%;">Contact Number<span class="as-text">যোগাযোগ নম্বৰ</span></th>
+                <td class="label-col">
+                  First Name
+                  <span class="as-text">প্ৰথম নাম</span>
+                </td>
+                <td id="pdf-firstName">—</td>
               </tr>
-            </thead>
-            <tbody id="out-participantsBody"></tbody>
-          </table>
-        </section>
+              <tr>
+                <td class="label-col">
+                  Last Name
+                  <span class="as-text">উপাধি / শেষ নাম</span>
+                </td>
+                <td id="pdf-lastName">—</td>
+              </tr>
+              <tr>
+                <td class="label-col">
+                  Total Number of Participants
+                  <span class="as-text">মুঠ অংশগ্ৰহণকাৰীৰ সংখ্যা</span>
+                </td>
+                <td id="pdf-totalParticipants">—</td>
+              </tr>
+              <tr>
+                <td class="label-col">
+                  Mobile Number &amp; Address
+                  <span class="as-text">ম’বাইল নম্বৰ আৰু ঠিকনা</span>
+                </td>
+                <td style="height: 36px;"></td>
+              </tr>
+            </table>
+          </section>
 
-        <!-- Section E -->
-        <section class="section-block">
-          <div class="section-title">
-            Section E: Declaration &amp; Undertaking (ঘোষণাপত্ৰ আৰু অঙ্গীকাৰ)
-          </div>
-          <div style="border: 1px solid #000; border-top: none; padding: 8px 10px; font-size: 9pt;">
-            <p style="margin: 0 0 6px;">
-              I/We hereby declare that the information provided above is true to the best of my/our knowledge. I/We undertake to strictly follow all Standard Operating Procedures (SOP), noise pollution limits, waste-disposal rules, and instructions issued by the District Administration / Police authorities.
-            </p>
-            <p style="margin: 0;">
-              মই/আমি ঘোষণা কৰোঁ যে ওপৰত প্ৰদান কৰা সকলো তথ্য সত্য। মই/আমি জিলা প্ৰশাসন / আৰক্ষী কৰ্তৃপক্ষই জাৰি কৰা সকলো নীতি-নিৰ্দেশনা (SOP), শব্দ প্ৰদূষণৰ সীমা, আৰু পৰিষ্কাৰ-পৰিচ্ছন্নতাৰ নিয়ম কঠোৰভাৱে মানি চলিম বুলি অঙ্গীকাৰ কৰিলোঁ।
-            </p>
-          </div>
-          <table class="signature-grid">
-            <tr>
-              <td>
-                <strong>Place &amp; Date (স্থান আৰু তাৰিখ):</strong> _____________________
-              </td>
-              <td style="text-align: center;">
-                ___________________________________<br />
-                <strong>Signature of Applicant (আবেদনকাৰীৰ স্বাক্ষৰ)</strong>
-              </td>
-            </tr>
-          </table>
-          <div class="office-use" style="margin-top: 10px;">
-            <strong>FOR OFFICE USE ONLY (কেৱল কাৰ্যালয়ৰ ব্যৱহাৰৰ বাবে):</strong>
-            <div class="office-use-line">Permission Status: [ &nbsp; ] Approved &nbsp;&nbsp; [ &nbsp; ] Rejected &nbsp;&nbsp; Ref No.: ________________________</div>
-            <div class="office-use-line">Signature &amp; Seal of Issuing Authority: ____________________________________________</div>
-          </div>
-        </section>
+          <!-- Section B -->
+          <section class="pdf-section">
+            <div class="pdf-section-title">
+              B. Picnic &amp; Venue Details (বনভোজ আৰু স্থানৰ বিৱৰণ)
+            </div>
+            <table class="form-table">
+              <tr>
+                <td class="label-col">
+                  Date &amp; Time of Picnic
+                  <span class="as-text">বনভোজৰ তাৰিখ আৰু সময়</span>
+                </td>
+                <td style="height: 26px;"></td>
+              </tr>
+              <tr>
+                <td class="label-col">
+                  Picnic Spot / Venue Name
+                  <span class="as-text">বনভোজস্থলী / স্থানৰ নাম</span>
+                </td>
+                <td style="height: 26px;"></td>
+              </tr>
+              <tr>
+                <td class="label-col">
+                  Jurisdictional Police Station
+                  <span class="as-text">সংশ্লিষ্ট আৰক্ষী থানা</span>
+                </td>
+                <td style="height: 26px;"></td>
+              </tr>
+            </table>
+          </section>
 
-        <!-- Separate SOP Pages -->
-        <section class="sop-page-break">
-          <div class="doc-header" style="margin-bottom: 10px;">
-            <h1 style="font-size: 12.5pt;">Standard Operating Procedure (SOP) Details</h1>
-            <div class="assamese-title" style="font-size: 11pt;">মানক কাৰ্যপ্ৰণালী (SOP) আৰু নিৰ্দেশনাৱলী</div>
-          </div>
+          <!-- Section C -->
+          <section class="pdf-section">
+            <div class="pdf-section-title">
+              C. Transport &amp; Vehicle Details (যান-বাহনৰ বিৱৰণ)
+            </div>
+            <table class="form-table">
+              <tr>
+                <td class="label-col">
+                  Vehicle Number(s)
+                  <span class="as-text">বাহনৰ নম্বৰ</span>
+                </td>
+                <td id="pdf-vehicleNumber">—</td>
+              </tr>
+              <tr>
+                <td class="label-col">
+                  Driver Name &amp; Phone
+                  <span class="as-text">চালকৰ নাম আৰু ফোন নম্বৰ</span>
+                </td>
+                <td style="height: 26px;"></td>
+              </tr>
+              <tr>
+                <td class="label-col">
+                  Sound System / Loudspeaker Used?
+                  <span class="as-text">শব্দযন্ত্ৰ / লাউডস্পীকাৰ ব্যৱহাৰ</span>
+                </td>
+                <td>[ &nbsp; ] Yes (হয়) &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] No (নহয়)</td>
+              </tr>
+            </table>
+          </section>
 
-          <ol class="sop-list">
-            <li>
-              <strong>Prior Written Permission:</strong> Picnic organizers must obtain prior permission from the competent local authority / police station before the scheduled date.
-              <span class="as-rule">বনভোজ আয়োজনৰ পূৰ্বে সংশ্লিষ্ট কৰ্তৃপক্ষ / আৰক্ষী থানাৰ পৰা আগতীয়া লিখিত অনুমতি লোৱাটো বাধ্যতামূলক।</span>
-            </li>
-            <li>
-              <strong>Valid Participant List:</strong> Maintain an accurate list of all participants with valid contact numbers and carry a copy at the venue.
-              <span class="as-rule">সকলো অংশগ্ৰহণকাৰীৰ সঠিক নাম আৰু ফোন নম্বৰৰ তালিকা বনভোজস্থলীত লগত ৰাখিব লাগিব।</span>
-            </li>
-            <li>
-              <strong>Noise &amp; Loudspeaker Limits:</strong> Sound systems/DJs must strictly adhere to permissible decibel limits and be turned off before the prescribed cut-off time.
-              <span class="as-rule">শব্দযন্ত্ৰ / ডিজে নিৰ্ধাৰিত ডেচিবেল সীমাৰ ভিতৰত ব্যৱহাৰ কৰিব লাগিব আৰু সময়সীমাৰ পূৰ্বে বন্ধ কৰিব লাগিব।</span>
-            </li>
-            <li>
-              <strong>Prohibition of Intoxicants:</strong> Consumption of alcohol or any banned narcotic substances at public picnic spots is strictly prohibited.
-              <span class="as-rule">ৰাজহুৱা বনভোজস্থলীত সুৰা বা যিকোনো নিষিদ্ধ নিচাজাতীয় দ্ৰব্য সেৱন কঠোৰভাৱে নিষিদ্ধ।</span>
-            </li>
-            <li>
-              <strong>No Single-Use Plastic &amp; Littering:</strong> Organizers must ensure zero littering, avoid single-use plastics, and properly dispose of all waste in designated bins.
-              <span class="as-rule">একবাৰ ব্যৱহাৰযোগ্য প্লাষ্টিক পৰিহাৰ কৰিব লাগিব আৰু আৱৰ্জনাসমূহ নিৰ্ধাৰিত ডাষ্টবিনত পেলাব লাগিব।</span>
-            </li>
-            <li>
-              <strong>Road &amp; Vehicle Safety:</strong> Vehicles must carry valid registration, fitness, and insurance documents. Overloading and reckless driving are strictly barred.
-              <span class="as-rule">বাহনসমূহৰ বৈধ নথিপত্ৰ থাকিব লাগিব। অতিৰিক্ত যাত্ৰী উঠোৱা আৰু বিপজ্জনকভাৱে গাড়ী চলোৱা নিষিদ্ধ।</span>
-            </li>
-            <li>
-              <strong>Water Body &amp; Forest Safety:</strong> Avoid entering deep or restricted water bodies and do not disturb wildlife or light open fires in forest zones.
-              <span class="as-rule">গভীৰ বা নিষিদ্ধ জলাশয়ত নামিব নালাগে আৰু বন্যপ্ৰাণীৰ ক্ষতি বা অৰণ্যত জুই জ্বলোৱা নিষিদ্ধ।</span>
-            </li>
-            <li>
-              <strong>Emergency Readiness:</strong> Keep a basic first-aid kit and note the contact numbers of the nearest police station, ambulance, and fire service.
-              <span class="as-rule">প্ৰাথমিক চিকিৎসাৰ সঁজুলি লগত ৰাখিব আৰু ওচৰৰ আৰক্ষী থানা, এম্বুলেন্স আৰু অগ্নিনিৰ্বাপক বাহিনীৰ নম্বৰ সংৰক্ষণ কৰিব।</span>
-            </li>
-            <li>
-              <strong>Time Adherence:</strong> Vacate the picnic spot promptly before sunset or the time limit mentioned in the permission letter.
-              <span class="as-rule">সূৰ্যাস্তৰ পূৰ্বে বা অনুমতি পত্ৰত উল্লেখ কৰা সময়সীমাৰ ভিতৰত বনভোজস্থলী ত্যাগ কৰিব লাগিব।</span>
-            </li>
-            <li>
-              <strong>Liability &amp; Compliance:</strong> The organizer shall be held responsible for any violation of law, public nuisance, or damage to public/private property.
-              <span class="as-rule">আইন উলংঘন, ৰাজহুৱা অসুবিধা বা সম্পত্তিৰ ক্ষতি হ’লে আয়োজক দায়ী থাকিব।</span>
-            </li>
-          </ol>
+          <!-- Section D -->
+          <section class="pdf-section">
+            <div class="pdf-section-title">
+              D. List of Participants (অংশগ্ৰহণকাৰীসকলৰ তালিকা) — <span id="pdf-partHeadingCount">0</span> + 2 Blank Rows
+            </div>
+            <table class="form-table">
+              <thead>
+                <tr>
+                  <th style="width: 10%;">Sl.<span class="as-text">ক্ৰমিক</span></th>
+                  <th style="width: 46%;">Full Name<span class="as-text">সম্পূৰ্ণ নাম</span></th>
+                  <th style="width: 16%;">Age / Gender<span class="as-text">বয়স / লিংগ</span></th>
+                  <th style="width: 28%;">Contact Number<span class="as-text">যোগাযোগ নম্বৰ</span></th>
+                </tr>
+              </thead>
+              <tbody id="pdf-participantsBody"></tbody>
+            </table>
+          </section>
 
-          <div class="public-info-box">
-            <h3>Public Information (ৰাজহুৱা জাননী)</h3>
-            <p style="margin: 0 0 6px;">
-              This form is prepared for convenient offline/browser filling prior to submission to local authorities. Approval is solely at the discretion of the concerned District Administration / Police Station. Carry a printed copy of the approved permission along with valid photo ID during travel.
-            </p>
-            <p style="margin: 0;">
-              স্থানীয় কৰ্তৃপক্ষৰ ওচৰত দাখিল কৰাৰ পূৰ্বে সুবিধাৰ বাবে এই প্ৰপত্ৰখন প্ৰস্তুত কৰা হৈছে। অনুমতি প্ৰদান সম্পূৰ্ণৰূপে সংশ্লিষ্ট জিলা প্ৰশাসন / আৰক্ষী থানাৰ সিদ্ধান্তৰ ওপৰত নিৰ্ভৰশীল। যাত্ৰাৰ সময়ত অনুমোদিত অনুমতি পত্ৰৰ ছপা কপি আৰু বৈধ পৰিচয় পত্ৰ লগত ৰাখিব।
-            </p>
-          </div>
-        </section>
-      </article>
-    </section>
-  </main>
+          <!-- Section E -->
+          <section class="pdf-section">
+            <div class="pdf-section-title">
+              E. Declaration &amp; Undertaking (ঘোষণাপত্ৰ আৰু অঙ্গীকাৰ)
+            </div>
+            <div class="declaration-box">
+              <p style="margin: 0 0 6px;">
+                <span class="tick-box">✓</span>
+                <strong>I have read and agree to the SOP, Rules and Regulations.</strong> I/We declare that the information provided above is true and undertake to strictly follow all instructions issued by the District Administration / Police authorities.
+              </p>
+              <p style="margin: 0;">
+                মই মানক কাৰ্যপ্ৰণালী (SOP), নিয়ম আৰু নিৰ্দেশনাৱলী পঢ়িছোঁ আৰু মানি ল’বলৈ সন্মত। ওপৰত প্ৰদান কৰা সকলো তথ্য সত্য বুলি ঘোষণা কৰিলোঁ।
+              </p>
+            </div>
+            <table class="signature-grid">
+              <tr>
+                <td><strong>Place &amp; Date (স্থান আৰু তাৰিখ):</strong> _____________________</td>
+                <td style="text-align: center;">
+                  ___________________________________<br />
+                  <strong>Signature of Applicant (আবেদনকাৰীৰ স্বাক্ষৰ)</strong>
+                </td>
+              </tr>
+            </table>
+            <div class="office-use">
+              <strong>FOR OFFICE USE ONLY (কেৱল কাৰ্যালয়ৰ ব্যৱহাৰৰ বাবে):</strong>
+              <div style="margin-top: 6px;">Permission Status: [ &nbsp; ] Approved &nbsp;&nbsp; [ &nbsp; ] Rejected &nbsp;&nbsp; Ref No.: ________________________</div>
+              <div style="margin-top: 6px;">Signature &amp; Seal of Issuing Authority: ____________________________________________</div>
+            </div>
+          </section>
+
+          <!-- Separate SOP Pages -->
+          <section class="sop-page-break">
+            <div class="doc-header" style="margin-bottom: 10px;">
+              <h1 style="font-size: 12.5pt;">Standard Operating Procedure (SOP) Details</h1>
+              <div class="assamese-title" style="font-size: 11pt;">মানক কাৰ্যপ্ৰণালী (SOP) আৰু নিৰ্দেশনাৱলী</div>
+            </div>
+
+            <ol class="sop-list">
+              <li>
+                <strong>Prior Written Permission:</strong> Picnic organizers must obtain prior permission from the competent local authority / police station before the scheduled date.
+                <span class="as-rule">বনভোজ আয়োজনৰ পূৰ্বে সংশ্লিষ্ট কৰ্তৃপক্ষ / আৰক্ষী থানাৰ পৰা আগতীয়া লিখিত অনুমতি লোৱাটো বাধ্যতামূলক।</span>
+              </li>
+              <li>
+                <strong>Valid Participant List:</strong> Maintain an accurate list of all participants with valid contact numbers and carry a copy at the venue.
+                <span class="as-rule">সকলো অংশগ্ৰহণকাৰীৰ সঠিক নাম আৰু ফোন নম্বৰৰ তালিকা বনভোজস্থলীত লগত ৰাখিব লাগিব।</span>
+              </li>
+              <li>
+                <strong>Noise &amp; Loudspeaker Limits:</strong> Sound systems/DJs must strictly adhere to permissible decibel limits and be turned off before the prescribed cut-off time.
+                <span class="as-rule">শব্দযন্ত্ৰ / ডিজে নিৰ্ধাৰিত ডেচিবেল সীমাৰ ভিতৰত ব্যৱহাৰ কৰিব লাগিব আৰু সময়সীমাৰ পূৰ্বে বন্ধ কৰিব লাগিব।</span>
+              </li>
+              <li>
+                <strong>Prohibition of Intoxicants:</strong> Consumption of alcohol or any banned narcotic substances at public picnic spots is strictly prohibited.
+                <span class="as-rule">ৰাজহুৱা বনভোজস্থলীত সুৰা বা যিকোনো নিষিদ্ধ নিচাজাতীয় দ্ৰব্য সেৱন কঠোৰভাৱে নিষিদ্ধ।</span>
+              </li>
+              <li>
+                <strong>No Single-Use Plastic &amp; Littering:</strong> Organizers must ensure zero littering, avoid single-use plastics, and properly dispose of all waste in designated bins.
+                <span class="as-rule">একবাৰ ব্যৱহাৰযোগ্য প্লাষ্টিক পৰিহাৰ কৰিব লাগিব আৰু আৱৰ্জনাসমূহ নিৰ্ধাৰিত ডাষ্টবিনত পেলাব লাগিব।</span>
+              </li>
+              <li>
+                <strong>Road &amp; Vehicle Safety:</strong> Vehicles must carry valid registration, fitness, and insurance documents. Overloading and reckless driving are strictly barred.
+                <span class="as-rule">বাহনসমূহৰ বৈধ নথিপত্ৰ থাকিব লাগিব। অতিৰিক্ত যাত্ৰী উঠোৱা আৰু বিপজ্জনকভাৱে গাড়ী চলোৱা নিষিদ্ধ।</span>
+              </li>
+              <li>
+                <strong>Water Body &amp; Forest Safety:</strong> Avoid entering deep or restricted water bodies and do not disturb wildlife or light open fires in forest zones.
+                <span class="as-rule">গভীৰ বা নিষিদ্ধ জলাশয়ত নামিব নালাগে আৰু বন্যপ্ৰাণীৰ ক্ষতি বা অৰণ্যত জুই জ্বলোৱা নিষিদ্ধ।</span>
+              </li>
+              <li>
+                <strong>Emergency Readiness:</strong> Keep a basic first-aid kit and note the contact numbers of the nearest police station, ambulance, and fire service.
+                <span class="as-rule">প্ৰাথমিক চিকিৎসাৰ সঁজুলি লগত ৰাখিব আৰু ওচৰৰ আৰক্ষী থানা, এম্বুলেন্স আৰু অগ্নিনিৰ্বাপক বাহিনীৰ নম্বৰ সংৰক্ষণ কৰিব।</span>
+              </li>
+              <li>
+                <strong>Time Adherence:</strong> Vacate the picnic spot promptly before sunset or the time limit mentioned in the permission letter.
+                <span class="as-rule">সূৰ্যাস্তৰ পূৰ্বে বা অনুমতি পত্ৰত উল্লেখ কৰা সময়সীমাৰ ভিতৰত বনভোজস্থলী ত্যাগ কৰিব লাগিব।</span>
+              </li>
+              <li>
+                <strong>Liability &amp; Compliance:</strong> The organizer shall be held responsible for any violation of law, public nuisance, or damage to public/private property.
+                <span class="as-rule">আইন উলংঘন, ৰাজহুৱা অসুবিধা বা সম্পত্তিৰ ক্ষতি হ’লে আয়োজক দায়ী থাকিব।</span>
+              </li>
+            </ol>
+
+            <div class="public-info-box">
+              <h3>Public Information (ৰাজহুৱা জাননী)</h3>
+              <p style="margin: 0 0 6px;">
+                This form is prepared for convenient browser filling prior to submission to local authorities. Approval is solely at the discretion of the concerned District Administration / Police Station. Carry a printed copy of the approved permission along with valid photo ID during travel.
+              </p>
+              <p style="margin: 0;">
+                স্থানীয় কৰ্তৃপক্ষৰ ওচৰত দাখিল কৰাৰ পূৰ্বে সুবিধাৰ বাবে এই প্ৰপত্ৰখন প্ৰস্তুত কৰা হৈছে। অনুমতি প্ৰদান সম্পূৰ্ণৰূপে সংশ্লিষ্ট জিলা প্ৰশাসন / আৰক্ষী থানাৰ সিদ্ধান্তৰ ওপৰত নিৰ্ভৰশীল। যাত্ৰাৰ সময়ত অনুমোদিত অনুমতি পত্ৰৰ ছপা কপি আৰু বৈধ পৰিচয় পত্ৰ লগত ৰাখিব।
+              </p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <div class="preview-actions-bar">
+      <button type="button" class="btn-action btn-save" id="savePdfBtn">
+        Save / Download PDF
+      </button>
+      <button type="button" class="btn-action btn-share" id="shareBtn">
+        Share
+      </button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
     const FIRST_NAME_RE = /^[A-Za-z]{3,}$/;
     const LAST_NAME_RE = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
-
-    let participants = [
-      { id: 1, firstName: "", lastName: "", ageGender: "", phone: "" }
-    ];
-    let nextId = 2;
+    const SHARE_TEXT = "Download the Picnic Form\nhttps://sites.google.com/view/grammatical-/more/more-products";
 
     const el = (id) => document.getElementById(id);
 
-    function validateFirstName(value) {
-      if (value === "") return { valid: true, msg: "" };
-      if (!FIRST_NAME_RE.test(value)) {
+    const firstNameInput = el("firstName");
+    const lastNameInput = el("lastName");
+    const totalParticipantsInput = el("totalParticipants");
+    const vehicleNumberInput = el("vehicleNumber");
+    const sopAgreeCheckbox = el("sopAgree");
+    const sopCheckboxLabel = el("sopCheckboxLabel");
+    const openSopBtn = el("openSopBtn");
+    const generatePdfBtn = el("generatePdfBtn");
+
+    const sopModal = el("sopModal");
+    const sopScrollBody = el("sopScrollBody");
+    const scrollNotice = el("scrollNotice");
+    const confirmSopReadBtn = el("confirmSopReadBtn");
+    const closeSopModalBtn = el("closeSopModalBtn");
+
+    const page1 = el("page1");
+    const page2 = el("page2");
+    const backToFormBtn = el("backToFormBtn");
+    const savePdfBtn = el("savePdfBtn");
+    const shareBtn = el("shareBtn");
+    const a4Document = el("a4Document");
+    const a4ScaleContainer = el("a4ScaleContainer");
+
+    let hasReadSop = false;
+    let touched = {
+      firstName: false,
+      lastName: false,
+      totalParticipants: false,
+      vehicleNumber: false
+    };
+
+    function validateFirstName(val) {
+      if (!val) return { valid: false, msg: "First Name is required." };
+      if (!FIRST_NAME_RE.test(val)) {
         return {
           valid: false,
-          msg: "Min 3 letters only (no spaces, numbers, or symbols)."
+          msg: "Minimum 3 letters only (no spaces, numbers, or symbols)."
         };
       }
       return { valid: true, msg: "" };
     }
 
-    function validateLastName(value) {
-      if (value === "") return { valid: true, msg: "" };
-      const lettersOnly = value.replace(/ /g, "");
+    function validateLastName(val) {
+      if (!val) return { valid: false, msg: "Last Name is required." };
+      const lettersOnly = val.replace(/ /g, "");
       if (lettersOnly.length < 3) {
-        return { valid: false, msg: "Must contain at least 3 letters." };
+        return { valid: false, msg: "Must contain at least 3 letters total." };
       }
-      if (!LAST_NAME_RE.test(value)) {
+      if (!LAST_NAME_RE.test(val)) {
         return {
           valid: false,
-          msg: "Letters & single spaces only (no leading, trailing, or double spaces)."
+          msg: "Letters & single spaces only (no leading, trailing, or repeated spaces)."
         };
       }
       return { valid: true, msg: "" };
     }
 
-    function setFieldError(inputEl, errEl, result) {
-      if (!result.valid) {
+    function validateTotalParticipants(val) {
+      const trimmed = String(val).trim();
+      if (!trimmed) return { valid: false, msg: "Total number of participants is required." };
+      const num = Number(trimmed);
+      if (!Number.isInteger(num) || num < 1 || num > 500) {
+        return { valid: false, msg: "Enter a whole number between 1 and 500." };
+      }
+      return { valid: true, msg: "" };
+    }
+
+    function validateVehicleNumber(val) {
+      if (!String(val).trim()) {
+        return { valid: false, msg: "Vehicle Number is required." };
+      }
+      return { valid: true, msg: "" };
+    }
+
+    function applyErrorState(inputEl, errId, result, isTouched) {
+      const errEl = el(errId);
+      if (isTouched && !result.valid) {
         inputEl.classList.add("invalid");
         errEl.textContent = result.msg;
         errEl.classList.add("visible");
@@ -890,131 +1344,120 @@
       }
     }
 
-    function combineName(first, last) {
-      const f = first.trim();
-      const l = last.trim();
-      if (f && l) return `${f} ${l}`;
-      return f || l || "";
+    function updateFormValidity() {
+      const rFirst = validateFirstName(firstNameInput.value);
+      const rLast = validateLastName(lastNameInput.value);
+      const rCount = validateTotalParticipants(totalParticipantsInput.value);
+      const rVehicle = validateVehicleNumber(vehicleNumberInput.value);
+
+      applyErrorState(firstNameInput, "err-firstName", rFirst, touched.firstName);
+      applyErrorState(lastNameInput, "err-lastName", rLast, touched.lastName);
+      applyErrorState(totalParticipantsInput, "err-totalParticipants", rCount, touched.totalParticipants);
+      applyErrorState(vehicleNumberInput, "err-vehicleNumber", rVehicle, touched.vehicleNumber);
+
+      const allValid =
+        rFirst.valid &&
+        rLast.valid &&
+        rCount.valid &&
+        rVehicle.valid &&
+        sopAgreeCheckbox.checked;
+
+      generatePdfBtn.disabled = !allValid;
     }
 
-    function renderParticipantsEditor() {
-      const container = el("participantsEditor");
-      container.innerHTML = "";
-      participants.forEach((p, idx) => {
-        const card = document.createElement("div");
-        card.className = "participant-card";
-        card.innerHTML = `
-          <div class="participant-card-head">
-            <span>Participant #${idx + 1}</span>
-            <button type="button" class="btn btn-danger" data-remove="${p.id}">Remove</button>
-          </div>
-          <div class="row-2">
-            <div class="field">
-              <label>First Name</label>
-              <input type="text" data-id="${p.id}" data-key="firstName" value="${escapeAttr(p.firstName)}" placeholder="Min 3 letters" />
-              <div class="error-msg" id="err-p-fn-${p.id}"></div>
-            </div>
-            <div class="field">
-              <label>Last Name</label>
-              <input type="text" data-id="${p.id}" data-key="lastName" value="${escapeAttr(p.lastName)}" placeholder="Letters + single space" />
-              <div class="error-msg" id="err-p-ln-${p.id}"></div>
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="field">
-              <label>Age / Gender</label>
-              <input type="text" data-id="${p.id}" data-key="ageGender" value="${escapeAttr(p.ageGender)}" placeholder="e.g. 28 / M" />
-            </div>
-            <div class="field">
-              <label>Phone</label>
-              <input type="tel" data-id="${p.id}" data-key="phone" value="${escapeAttr(p.phone)}" placeholder="10-digit number" />
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+    firstNameInput.addEventListener("input", () => {
+      touched.firstName = true;
+      updateFormValidity();
+    });
+    lastNameInput.addEventListener("input", () => {
+      touched.lastName = true;
+      updateFormValidity();
+    });
+    totalParticipantsInput.addEventListener("input", () => {
+      touched.totalParticipants = true;
+      updateFormValidity();
+    });
+    vehicleNumberInput.addEventListener("input", () => {
+      touched.vehicleNumber = true;
+      updateFormValidity();
+    });
+    sopAgreeCheckbox.addEventListener("change", updateFormValidity);
 
-      container.querySelectorAll("input").forEach((input) => {
-        input.addEventListener("input", (e) => {
-          const id = Number(e.target.dataset.id);
-          const key = e.target.dataset.key;
-          const item = participants.find((x) => x.id === id);
-          if (!item) return;
-          item[key] = e.target.value;
-
-          if (key === "firstName") {
-            setFieldError(e.target, el(`err-p-fn-${id}`), validateFirstName(item[key]));
-          } else if (key === "lastName") {
-            setFieldError(e.target, el(`err-p-ln-${id}`), validateLastName(item[key]));
-          }
-          renderPreview();
-        });
-      });
-
-      container.querySelectorAll("button[data-remove]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          const id = Number(e.target.dataset.remove);
-          participants = participants.filter((x) => x.id !== id);
-          renderParticipantsEditor();
-          renderPreview();
-        });
-      });
+    // SOP Scroll-to-Agree Modal Logic
+    function checkSopScroll() {
+      const { scrollTop, scrollHeight, clientHeight } = sopScrollBody;
+      const reachedBottom = scrollTop + clientHeight >= scrollHeight - 18;
+      if (reachedBottom) {
+        confirmSopReadBtn.disabled = false;
+        confirmSopReadBtn.textContent = "I Have Read the SOP — Enable Checkbox";
+        scrollNotice.textContent = "Bottom reached! Tap the button below to enable the agreement checkbox.";
+      }
     }
 
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    openSopBtn.addEventListener("click", () => {
+      sopModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (!hasReadSop) {
+        sopScrollBody.scrollTop = 0;
+        confirmSopReadBtn.disabled = true;
+        confirmSopReadBtn.textContent = "Scroll to bottom to unlock";
+        scrollNotice.textContent = "Please scroll down to the bottom of Rules 1–10 & Public Information to unlock the agreement button.";
+        // Handle tall desktop screens where no scrollbar appears
+        setTimeout(checkSopScroll, 50);
+      } else {
+        confirmSopReadBtn.disabled = false;
+        confirmSopReadBtn.textContent = "Done Reading SOP";
+      }
+    });
+
+    sopScrollBody.addEventListener("scroll", checkSopScroll);
+
+    function closeSopModal() {
+      sopModal.classList.add("hidden");
+      document.body.style.overflow = "";
     }
 
-    function renderPreview() {
-      const orgFirst = el("orgFirstName").value;
-      const orgLast = el("orgLastName").value;
-      el("out-orgFullName").textContent = combineName(orgFirst, orgLast) || "—";
-      el("out-orgPhone").textContent = el("orgPhone").value.trim() || "—";
-      el("out-orgIdProof").textContent = el("orgIdProof").value.trim() || "—";
-      el("out-orgAddress").textContent = el("orgAddress").value.trim() || "—";
+    closeSopModalBtn.addEventListener("click", closeSopModal);
+    sopModal.addEventListener("click", (e) => {
+      if (e.target === sopModal) closeSopModal();
+    });
 
-      const pDate = el("picnicDate").value.trim();
-      const pTime = el("picnicTime").value.trim();
-      el("out-picnicDateTime").textContent =
-        [pDate, pTime].filter(Boolean).join(" | ") || "—";
-      el("out-venueName").textContent = el("venueName").value.trim() || "—";
-      el("out-policeStation").textContent = el("policeStation").value.trim() || "—";
+    confirmSopReadBtn.addEventListener("click", () => {
+      hasReadSop = true;
+      sopAgreeCheckbox.disabled = false;
+      sopCheckboxLabel.classList.remove("disabled");
+      openSopBtn.classList.add("completed");
+      openSopBtn.textContent = "✓ SOP Read (Tap to view again)";
+      closeSopModal();
+      updateFormValidity();
+    });
 
-      el("out-vehicleType").textContent = el("vehicleType").value.trim() || "—";
-      el("out-vehicleReg").textContent = el("vehicleReg").value.trim() || "—";
+    // Populate Page 2 (PDF Preview) & Switch Views
+    function populatePdfPreview() {
+      const firstName = firstNameInput.value; // exact capitalization preserved
+      const lastName = lastNameInput.value;   // exact capitalization & single spaces preserved
+      const count = parseInt(totalParticipantsInput.value, 10);
+      const vehicle = vehicleNumberInput.value.trim();
 
-      const dName = el("driverName").value.trim();
-      const dPhone = el("driverPhone").value.trim();
-      el("out-driverInfo").textContent =
-        [dName, dPhone].filter(Boolean).join(" | ") || "—";
-      el("out-soundSystem").textContent =
-        el("soundSystem").value === "Yes"
-          ? "Yes (হয় — within permissible dB limits)"
-          : "No (নহয়)";
+      el("pdf-firstName").textContent = firstName;
+      el("pdf-lastName").textContent = lastName;
+      el("pdf-totalParticipants").textContent = count;
+      el("pdf-partHeadingCount").textContent = count;
+      el("pdf-vehicleNumber").textContent = vehicle;
 
-      const tbody = el("out-participantsBody");
+      const tbody = el("pdf-participantsBody");
       tbody.innerHTML = "";
 
-      el("out-participantCount").textContent = participants.length;
-
-      participants.forEach((p, idx) => {
+      // Exact saved count numbered rows
+      for (let i = 1; i <= count; i++) {
         const tr = document.createElement("tr");
-        const fullName = combineName(p.firstName, p.lastName);
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td>${escapeAttr(fullName)}</td>
-          <td>${escapeAttr(p.ageGender)}</td>
-          <td>${escapeAttr(p.phone)}</td>
-        `;
+        tr.className = "blank-row";
+        tr.innerHTML = `<td>${i}</td><td></td><td></td><td></td>`;
         tbody.appendChild(tr);
-      });
+      }
 
-      // Exactly 2 blank extra unnumbered write-in rows
-      for (let i = 0; i < 2; i++) {
+      // Plus 2 blank extra unnumbered write-in rows
+      for (let j = 0; j < 2; j++) {
         const blankTr = document.createElement("tr");
         blankTr.className = "blank-row";
         blankTr.innerHTML = `<td></td><td></td><td></td><td></td>`;
@@ -1022,111 +1465,86 @@
       }
     }
 
-    function validateAllBeforePrint() {
-      const errors = [];
-      const orgFn = el("orgFirstName");
-      const orgLn = el("orgLastName");
-      const rFn = validateFirstName(orgFn.value);
-      const rLn = validateLastName(orgLn.value);
-      setFieldError(orgFn, el("err-orgFirstName"), rFn);
-      setFieldError(orgLn, el("err-orgLastName"), rLn);
+    function scaleA4PreviewToViewport() {
+      if (page2.classList.contains("hidden")) return;
+      a4Document.style.transform = "none";
+      a4ScaleContainer.style.height = "auto";
 
-      if (!orgFn.value.trim()) errors.push("Applicant First Name is required.");
-      else if (!rFn.valid) errors.push("Applicant First Name: " + rFn.msg);
-
-      if (!orgLn.value.trim()) errors.push("Applicant Last Name is required.");
-      else if (!rLn.valid) errors.push("Applicant Last Name: " + rLn.msg);
-
-      participants.forEach((p, idx) => {
-        const fnRes = validateFirstName(p.firstName);
-        const lnRes = validateLastName(p.lastName);
-        const fnEl = el(`err-p-fn-${p.id}`);
-        const lnEl = el(`err-p-ln-${p.id}`);
-        if (fnEl && !fnRes.valid) {
-          errors.push(`Participant #${idx + 1} First Name: ${fnRes.msg}`);
-        }
-        if (lnEl && !lnRes.valid) {
-          errors.push(`Participant #${idx + 1} Last Name: ${lnRes.msg}`);
-        }
-      });
-
-      const banner = el("validationBanner");
-      if (errors.length > 0) {
-        banner.textContent = "Please fix before exporting PDF: " + errors[0];
-        banner.classList.add("visible");
-        return false;
+      const availableWidth = window.innerWidth - 20;
+      const docWidth = a4Document.offsetWidth;
+      if (docWidth > availableWidth && availableWidth > 0) {
+        const scale = availableWidth / docWidth;
+        a4Document.style.transform = `scale(${scale})`;
+        const scaledHeight = a4Document.offsetHeight * scale;
+        a4ScaleContainer.style.height = `${scaledHeight}px`;
+      } else {
+        a4Document.style.transform = "none";
+        a4ScaleContainer.style.height = "auto";
       }
-      banner.classList.remove("visible");
-      banner.textContent = "";
-      return true;
     }
 
-    // Bind live input handlers
-    el("orgFirstName").addEventListener("input", (e) => {
-      setFieldError(e.target, el("err-orgFirstName"), validateFirstName(e.target.value));
-      renderPreview();
-    });
-    el("orgLastName").addEventListener("input", (e) => {
-      setFieldError(e.target, el("err-orgLastName"), validateLastName(e.target.value));
-      renderPreview();
+    generatePdfBtn.addEventListener("click", () => {
+      touched = {
+        firstName: true,
+        lastName: true,
+        totalParticipants: true,
+        vehicleNumber: true
+      };
+      updateFormValidity();
+      if (generatePdfBtn.disabled) return;
+
+      populatePdfPreview();
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      requestAnimationFrame(scaleA4PreviewToViewport);
     });
 
-    [
-      "orgPhone",
-      "orgIdProof",
-      "orgAddress",
-      "picnicDate",
-      "picnicTime",
-      "venueName",
-      "policeStation",
-      "vehicleType",
-      "vehicleReg",
-      "driverName",
-      "driverPhone",
-      "soundSystem"
-    ].forEach((id) => {
-      el(id).addEventListener("input", renderPreview);
-      el(id).addEventListener("change", renderPreview);
+    backToFormBtn.addEventListener("click", () => {
+      page2.classList.add("hidden");
+      page1.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
 
-    el("addParticipantBtn").addEventListener("click", () => {
-      participants.push({
-        id: nextId++,
-        firstName: "",
-        lastName: "",
-        ageGender: "",
-        phone: ""
-      });
-      renderParticipantsEditor();
-      renderPreview();
+    window.addEventListener("resize", scaleA4PreviewToViewport);
+
+    savePdfBtn.addEventListener("click", () => {
+      window.print();
     });
 
-    el("resetBtn").addEventListener("click", () => {
-      if (!confirm("Clear all entered form details?")) return;
-      document.querySelectorAll(".editor-panel input, .editor-panel textarea").forEach((inp) => {
-        inp.value = "";
-        inp.classList.remove("invalid");
-      });
-      el("soundSystem").value = "No";
-      document.querySelectorAll(".error-msg").forEach((m) => {
-        m.textContent = "";
-        m.classList.remove("visible");
-      });
-      el("validationBanner").classList.remove("visible");
-      participants = [{ id: nextId++, firstName: "", lastName: "", ageGender: "", phone: "" }];
-      renderParticipantsEditor();
-      renderPreview();
-    });
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.add("hidden");
+      }, 2600);
+    }
 
-    el("printBtn").addEventListener("click", () => {
-      if (validateAllBeforePrint()) {
-        window.print();
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "FormFillUp — Picnic Form",
+        text: "Download the Picnic Form\nhttps://sites.google.com/view/grammatical-/more/more-products"
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      // Desktop / fallback clipboard copy
+      try {
+        await navigator.clipboard.writeText(shareData.text);
+        showToast("Share link copied to clipboard!");
+      } catch {
+        showToast("Copy link: https://sites.google.com/view/grammatical-/more/more-products");
       }
     });
 
-    // Initial render
-    renderParticipantsEditor();
-    renderPreview();
+    updateFormValidity();
   </script>
 </body>
 </html>
