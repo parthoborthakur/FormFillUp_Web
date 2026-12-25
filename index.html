@@ -211,13 +211,13 @@
 
     .btn-read-sop {
       width: 100%;
-      min-height: 44px;
+      min-height: 46px;
       font-family: var(--font-main);
       font-size: 14px;
       font-weight: 700;
-      background: #fff;
-      color: #000;
-      border: 1.5px solid #000;
+      background: #e3f2fd;
+      color: #0d47a1;
+      border: 1.5px solid #1976d2;
       border-radius: 6px;
       cursor: pointer;
       margin-bottom: 12px;
@@ -225,15 +225,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      padding: 8px 10px;
+      text-align: center;
     }
 
     .btn-read-sop:active {
-      background: #e9e9e9;
+      background: #bbdefb;
     }
 
     .btn-read-sop.completed {
-      background: #111;
-      color: #fff;
+      background: #1565c0;
+      color: #ffffff;
+      border-color: #0d47a1;
     }
 
     .checkbox-row {
@@ -547,7 +550,110 @@
       transform-origin: top center;
     }
 
-    /* Preview ONLY: strictly hide any visual footer cues on screen */
+    /* Application Letter Header (Top of Page 1 of PDF) */
+    .app-letter-header {
+      margin-bottom: 14px;
+      font-size: 9.6pt;
+      line-height: 1.42;
+      color: #000;
+    }
+
+    .app-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .app-date-block {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 9.5pt;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .app-date-line {
+      display: inline-block;
+      width: 46mm;
+      border-bottom: 1px solid #000;
+      height: 14px;
+    }
+
+    .app-recipient {
+      margin-bottom: 10px;
+    }
+
+    .app-recipient .en-bold {
+      font-weight: 700;
+      font-size: 9.8pt;
+      display: block;
+    }
+
+    .app-recipient .as-line {
+      display: block;
+      font-size: 9.2pt;
+    }
+
+    .app-field-line {
+      width: 100%;
+      border-bottom: 1px solid #000;
+      height: 18px;
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    .app-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .app-subject {
+      margin: 10px 0;
+      font-size: 9.6pt;
+    }
+
+    .app-subject .en-bold {
+      font-weight: 700;
+      display: block;
+    }
+
+    .app-subject .as-bold {
+      font-weight: 700;
+      display: block;
+      font-size: 9.2pt;
+      margin-top: 2px;
+    }
+
+    .app-salutation {
+      margin: 10px 0 6px;
+    }
+
+    .app-salutation .en-bold {
+      font-weight: 700;
+      display: block;
+    }
+
+    .app-salutation .as-line {
+      display: block;
+      font-size: 9.2pt;
+    }
+
+    .app-body-text {
+      margin: 0 0 6px;
+      font-size: 9.4pt;
+    }
+
+    .app-body-text.as-body {
+      font-size: 9pt;
+      margin-bottom: 10px;
+    }
+
+    /* Reserved space for application text above Section A if provided later */
     .doc-header {
       text-align: center;
       border-bottom: 2px solid #000;
@@ -567,12 +673,6 @@
       margin: 3px 0 0;
       font-size: 12.5pt;
       font-weight: 700;
-    }
-
-    .doc-header .subtitle {
-      margin: 4px 0 0;
-      font-size: 8.6pt;
-      color: #111;
     }
 
     .pdf-section {
@@ -633,6 +733,25 @@
       height: 24px;
     }
 
+    .vehicle-subtable {
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .vehicle-subtable:last-child {
+      margin-bottom: 0;
+    }
+
+    .vehicle-sub-header {
+      font-size: 9pt;
+      font-weight: 700;
+      background: #f5f5f5;
+      border: 1px solid #000;
+      border-bottom: none;
+      padding: 3px 7px;
+    }
+
     .declaration-box {
       border: 1px solid #000;
       border-top: none;
@@ -672,13 +791,70 @@
       font-size: 8.7pt;
     }
 
-    .office-use {
-      border: 1px solid #000;
-      padding: 8px 10px;
-      font-size: 8.8pt;
-      margin-top: 10px;
+    /* Official SOP Styling */
+    .sop-official-header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #000;
+    }
+
+    .sop-official-header .dept-line {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0;
+    }
+
+    .sop-official-header .sop-main-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      margin: 10px 0 0;
+      line-height: 1.35;
+    }
+
+    .sop-contact-footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid #888;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 8.5pt;
+      color: #000;
+    }
+
+    .sop-public-info-card {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-left: 4px solid #000;
+      border-top: 1px solid #000;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #000;
+      background: #fff;
+      font-size: 9pt;
+      line-height: 1.48;
+      color: #000;
       page-break-inside: avoid;
       break-inside: avoid;
+    }
+
+    .sop-public-info-card h3 {
+      margin: 0 0 6px;
+      font-size: 9.8pt;
+      font-weight: 700;
+    }
+
+    .sop-public-info-card p {
+      margin: 0 0 6px;
+    }
+
+    .sop-public-info-card p:last-child {
+      margin-bottom: 0;
     }
 
     /* Separate SOP Pages */
@@ -812,6 +988,7 @@
       }
 
       .pdf-section-title,
+      .vehicle-sub-header,
       table.form-table th {
         background: #efefef !important;
         -webkit-print-color-adjust: exact;
@@ -847,7 +1024,7 @@
             <input
               type="text"
               id="firstName"
-              placeholder="e.g. Partho"
+              placeholder="e.g. Rahul"
               autocomplete="given-name"
               required
             />
@@ -863,7 +1040,7 @@
             <input
               type="text"
               id="lastName"
-              placeholder="e.g. Protim Borthakur"
+              placeholder="e.g. Kumar Das"
               autocomplete="family-name"
               required
             />
@@ -874,8 +1051,8 @@
 
         <div class="field">
           <label for="totalParticipants">
-            Total Number of Participants <span class="req">*</span>
-            <span class="as-lbl">(মুঠ অংশগ্ৰহণকাৰীৰ সংখ্যা)</span>
+            Total Number of Members <span class="req">*</span>
+            <span class="as-lbl">(মুঠ সদস্যৰ সংখ্যা)</span>
           </label>
           <input
             type="number"
@@ -887,24 +1064,29 @@
             required
           />
           <div class="hint-text">
-            PDF will include this exact number of numbered rows + 2 blank extra write-in rows.
+            PDF will include this exact number of numbered rows plus 2 blank extra write-in rows.
           </div>
           <div class="error-msg" id="err-totalParticipants"></div>
         </div>
 
         <div class="field">
-          <label for="vehicleNumber">
-            Vehicle Number <span class="req">*</span>
-            <span class="as-lbl">(বাহনৰ নম্বৰ)</span>
+          <label for="vehicleCount">
+            Number of Vehicles <span class="req">*</span>
+            <span class="as-lbl">(বাহনৰ সংখ্যা)</span>
           </label>
           <input
-            type="text"
-            id="vehicleNumber"
-            placeholder="e.g. AS-06-AB-1234"
+            type="number"
+            id="vehicleCount"
+            min="1"
+            max="20"
+            inputmode="numeric"
+            placeholder="e.g. 2"
             required
           />
-          <div class="hint-text">Enter registration number (or count &amp; numbers if multiple).</div>
-          <div class="error-msg" id="err-vehicleNumber"></div>
+          <div class="hint-text">
+            PDF will generate one vehicle card for each vehicle.
+          </div>
+          <div class="error-msg" id="err-vehicleCount"></div>
         </div>
 
         <!-- SOP Scroll-to-Agree Gate -->
@@ -945,57 +1127,39 @@
         Please scroll down to the bottom of Rules 1–10 &amp; Public Information to unlock the agreement button.
       </div>
       <div class="modal-body" id="sopScrollBody">
+        <div class="sop-official-header" style="margin-bottom: 10px; padding-bottom: 8px;">
+          <p class="dept-line" style="font-size: 13px;">GOVERNMENT OF ASSAM<br />TRANSPORT DEPARTMENT</p>
+          <p class="sop-main-title" style="font-size: 12px; margin-top: 8px;">
+            STANDARD OPERATING PROCEDURE (SOP) FOR PICNIC PARTIES AND ROAD SAFETY DURING THE PICNIC SEASON
+          </p>
+        </div>
+
         <ol class="modal-sop-list">
-          <li>
-            <strong>Prior Written Permission:</strong> Picnic organizers must obtain prior permission from the competent local authority / police station before the scheduled date.
-            <span class="as-rule">বনভোজ আয়োজনৰ পূৰ্বে সংশ্লিষ্ট কৰ্তৃপক্ষ / আৰক্ষী থানাৰ পৰা আগতীয়া লিখিত অনুমতি লোৱাটো বাধ্যতামূলক।</span>
-          </li>
-          <li>
-            <strong>Valid Participant List:</strong> Maintain an accurate list of all participants with valid contact numbers and carry a copy at the venue.
-            <span class="as-rule">সকলো অংশগ্ৰহণকাৰীৰ সঠিক নাম আৰু ফোন নম্বৰৰ তালিকা বনভোজস্থলীত লগত ৰাখিব লাগিব।</span>
-          </li>
-          <li>
-            <strong>Noise &amp; Loudspeaker Limits:</strong> Sound systems/DJs must strictly adhere to permissible decibel limits and be turned off before the prescribed cut-off time.
-            <span class="as-rule">শব্দযন্ত্ৰ / ডিজে নিৰ্ধাৰিত ডেচিবেল সীমাৰ ভিতৰত ব্যৱহাৰ কৰিব লাগিব আৰু সময়সীমাৰ পূৰ্বে বন্ধ কৰিব লাগিব।</span>
-          </li>
-          <li>
-            <strong>Prohibition of Intoxicants:</strong> Consumption of alcohol or any banned narcotic substances at public picnic spots is strictly prohibited.
-            <span class="as-rule">ৰাজহুৱা বনভোজস্থলীত সুৰা বা যিকোনো নিষিদ্ধ নিচাজাতীয় দ্ৰব্য সেৱন কঠোৰভাৱে নিষিদ্ধ।</span>
-          </li>
-          <li>
-            <strong>No Single-Use Plastic &amp; Littering:</strong> Organizers must ensure zero littering, avoid single-use plastics, and properly dispose of all waste in designated bins.
-            <span class="as-rule">একবাৰ ব্যৱহাৰযোগ্য প্লাষ্টিক পৰিহাৰ কৰিব লাগিব আৰু আৱৰ্জনাসমূহ নিৰ্ধাৰিত ডাষ্টবিনত পেলাব লাগিব।</span>
-          </li>
-          <li>
-            <strong>Road &amp; Vehicle Safety:</strong> Vehicles must carry valid registration, fitness, and insurance documents. Overloading and reckless driving are strictly barred.
-            <span class="as-rule">বাহনসমূহৰ বৈধ নথিপত্ৰ থাকিব লাগিব। অতিৰিক্ত যাত্ৰী উঠোৱা আৰু বিপজ্জনকভাৱে গাড়ী চলোৱা নিষিদ্ধ।</span>
-          </li>
-          <li>
-            <strong>Water Body &amp; Forest Safety:</strong> Avoid entering deep or restricted water bodies and do not disturb wildlife or light open fires in forest zones.
-            <span class="as-rule">গভীৰ বা নিষিদ্ধ জলাশয়ত নামিব নালাগে আৰু বন্যপ্ৰাণীৰ ক্ষতি বা অৰণ্যত জুই জ্বলোৱা নিষিদ্ধ।</span>
-          </li>
-          <li>
-            <strong>Emergency Readiness:</strong> Keep a basic first-aid kit and note the contact numbers of the nearest police station, ambulance, and fire service.
-            <span class="as-rule">প্ৰাথমিক চিকিৎসাৰ সঁজুলি লগত ৰাখিব আৰু ওচৰৰ আৰক্ষী থানা, এম্বুলেন্স আৰু অগ্নিনিৰ্বাপক বাহিনীৰ নম্বৰ সংৰক্ষণ কৰিব।</span>
-          </li>
-          <li>
-            <strong>Time Adherence:</strong> Vacate the picnic spot promptly before sunset or the time limit mentioned in the permission letter.
-            <span class="as-rule">সূৰ্যাস্তৰ পূৰ্বে বা অনুমতি পত্ৰত উল্লেখ কৰা সময়সীমাৰ ভিতৰত বনভোজস্থলী ত্যাগ কৰিব লাগিব।</span>
-          </li>
-          <li>
-            <strong>Liability &amp; Compliance:</strong> The organizer shall be held responsible for any violation of law, public nuisance, or damage to public/private property.
-            <span class="as-rule">আইন উলংঘন, ৰাজহুৱা অসুবিধা বা সম্পত্তিৰ ক্ষতি হ’লে আয়োজক দায়ী থাকিব।</span>
-          </li>
+          <li>This SOP shall apply throughout Assam during the picnic season until the online portal for picnic-related applications becomes fully operational.</li>
+          <li>The group leader or organizer of every picnic party shall submit a written application by way of prior intimation to the local police station having jurisdiction over the place of departure <strong>at least five days before the scheduled picnic date.</strong></li>
+          <li>The application shall specify the picnic destination, date, number of participants, vehicle registration number(s), name and contact details of the driver(s), scheduled time of departure and expected time of return, along with the contact number of the organizer.</li>
+          <li>Picnic parties shall not commence their journey before 6:00 AM and shall return to their respective places of departure by 8:00 PM on the same day.</li>
+          <li>The picnic destination should ordinarily be within two hours of driving time from the place of departure.</li>
+          <li>The organizer shall ensure that vehicles used for the journey have valid statutory documents, including fitness certificates and permits wherever applicable, and are driven by persons holding valid driving licenses.</li>
+          <li>Drivers shall not drive under the influence of alcohol or intoxicating substances, exceed prescribed speed limits or use handheld mobile phones while driving. Overloading, carriage of standing passengers and unauthorized carriage of passengers in goods vehicles shall not be permitted.</li>
+          <li>The local police shall maintain necessary vigil at popular picnic spots and take appropriate measures to maintain law and order, prevent untoward incidents and ensure the safety of visitors.</li>
+          <li>Transport and traffic police officials shall conduct necessary checks en route, particularly for drunken driving, overloading and carriage of standing passengers, and take action in accordance with applicable laws.</li>
+          <li>Organizers are advised to carry a first-aid kit, avoid unsafe water bodies and other hazardous locations, and contact the emergency helpline 112 or ambulance service 108 in case of an emergency.</li>
         </ol>
 
-        <div class="modal-public-info">
-          <h3>Public Information (ৰাজহুৱা জাননী)</h3>
-          <p style="margin: 0 0 6px;">
-            This form is prepared for convenient browser filling prior to submission to local authorities. Approval is solely at the discretion of the concerned District Administration / Police Station. Carry a printed copy of the approved permission along with valid photo ID during travel.
+        <div class="sop-public-info-card" style="font-size: 12px; margin-top: 14px; padding: 10px 12px;">
+          <h3 style="font-size: 13px;">Public Information / ৰাজহুৱা জাননী</h3>
+          <p>
+            Applicants are advised to verify any latest updates or local modifications to this SOP with the Transport Department, Government of Assam, or the concerned local Police Station before departure.
           </p>
-          <p style="margin: 0;">
-            স্থানীয় কৰ্তৃপক্ষৰ ওচৰত দাখিল কৰাৰ পূৰ্বে সুবিধাৰ বাবে এই প্ৰপত্ৰখন প্ৰস্তুত কৰা হৈছে। অনুমতি প্ৰদান সম্পূৰ্ণৰূপে সংশ্লিষ্ট জিলা প্ৰশাসন / আৰক্ষী থানাৰ সিদ্ধান্তৰ ওপৰত নিৰ্ভৰশীল। যাত্ৰাৰ সময়ত অনুমোদিত অনুমতি পত্ৰৰ ছপা কপি আৰু বৈধ পৰিচয় পত্ৰ লগত ৰাখিব।
+          <p>
+            যাত্ৰা আৰম্ভৰ পূৰ্বে এই মানক পৰিচালনা পদ্ধতি (SOP)-ৰ যিকোনো শেহতীয়া সংশোধন বা স্থানীয় নিৰ্দেশনা অসম চৰকাৰৰ পৰিবহণ বিভাগ অথবা সংশ্লিষ্ট স্থানীয় আৰক্ষী থানাৰ পৰা নিশ্চিত কৰি ল'বলৈ আবেদনকাৰীসকলক পৰামৰ্শ দিয়া হৈছে।
           </p>
+        </div>
+
+        <div class="sop-contact-footer" style="font-size: 11px;">
+          <span>Website: https://transport.assam.gov.in</span>
+          <span>Email ID: transport-department@assam.gov.in</span>
         </div>
       </div>
       <div class="modal-footer">
@@ -1021,12 +1185,59 @@
     <div class="preview-viewport">
       <div class="a4-scale-container" id="a4ScaleContainer">
         <article class="a4-document" id="a4Document">
-          <div class="doc-header">
-            <h1>Picnic Form</h1>
-            <div class="assamese-title">বনভোজৰ আবেদনপত্ৰ</div>
-            <div class="subtitle">
-              Application for Picnic Permission • Bilingual Format (English &amp; Assamese)
+                    <!-- Application Letter Header -->
+          <div class="app-letter-header">
+            <div class="app-top-row">
+              <div class="app-recipient" style="margin-bottom: 0;">
+                <span class="en-bold">To,</span>
+                <span class="as-line">প্ৰতি,</span>
+              </div>
+              <div class="app-date-block">
+                <span>Date / তাৰিখ</span>
+                <span class="app-date-line"></span>
+              </div>
             </div>
+
+            <div class="app-recipient">
+              <span class="en-bold">The Officer-in-Charge</span>
+              <span class="as-line">ভাৰপ্ৰাপ্ত বিষয়া</span>
+            </div>
+
+            <div class="app-recipient" style="margin-bottom: 2px;">
+              <span class="en-bold">Police Station / Outpost</span>
+              <span class="as-line">আৰক্ষী থানা / আৰক্ষী চকী</span>
+              <div class="app-field-line"></div>
+            </div>
+
+            <div class="app-two-col">
+              <div>
+                <span style="font-weight: 700; display: block;">Area</span>
+                <span style="display: block; font-size: 9.2pt;">অঞ্চল</span>
+                <div class="app-field-line" style="margin-bottom: 0;"></div>
+              </div>
+              <div>
+                <span style="font-weight: 700; display: block;">District</span>
+                <span style="display: block; font-size: 9.2pt;">জিলা</span>
+                <div class="app-field-line" style="margin-bottom: 0;"></div>
+              </div>
+            </div>
+
+            <div class="app-subject">
+              <span class="en-bold">Subject: Prior intimation and request for permission for a picnic.</span>
+              <span class="as-bold">বিষয়: বনভোজৰ আগতীয়া জাননী আৰু অনুমতিৰ বাবে আবেদন।</span>
+            </div>
+
+            <div class="app-salutation">
+              <span class="en-bold">Respected Sir/Madam,</span>
+              <span class="as-line">মহোদয়/মহোদয়া,</span>
+            </div>
+
+            <p class="app-body-text">
+              I/We wish to inform you in advance about our planned picnic and request your kind permission for the same. The details are furnished below for your information and necessary action.
+            </p>
+            <p class="app-body-text as-body">
+              মই/আমি আমাৰ পৰিকল্পিত বনভোজৰ বিষয়ে আপোনাক আগতীয়াকৈ অৱগত কৰিছোঁ আৰু ইয়াৰ বাবে আপোনাৰ সদয় অনুমতি বিচাৰিছোঁ। আপোনাৰ অৱগতি আৰু প্ৰয়োজনীয় ব্যৱস্থাৰ বাবে বিৱৰণসমূহ তলত দাখিল কৰিলোঁ।
+            </p>
           </div>
 
           <!-- Section A -->
@@ -1051,13 +1262,6 @@
               </tr>
               <tr>
                 <td class="label-col">
-                  Total Number of Participants
-                  <span class="as-text">মুঠ অংশগ্ৰহণকাৰীৰ সংখ্যা</span>
-                </td>
-                <td id="pdf-totalParticipants">—</td>
-              </tr>
-              <tr>
-                <td class="label-col">
                   Mobile Number &amp; Address
                   <span class="as-text">ম’বাইল নম্বৰ আৰু ঠিকনা</span>
                 </td>
@@ -1072,6 +1276,13 @@
               B. Picnic &amp; Venue Details (বনভোজ আৰু স্থানৰ বিৱৰণ)
             </div>
             <table class="form-table">
+              <tr>
+                <td class="label-col">
+                  Total Number of Members
+                  <span class="as-text">মুঠ সদস্যৰ সংখ্যা</span>
+                </td>
+                <td id="pdf-totalParticipants">—</td>
+              </tr>
               <tr>
                 <td class="label-col">
                   Date &amp; Time of Picnic
@@ -1101,43 +1312,21 @@
             <div class="pdf-section-title">
               C. Transport &amp; Vehicle Details (যান-বাহনৰ বিৱৰণ)
             </div>
-            <table class="form-table">
-              <tr>
-                <td class="label-col">
-                  Vehicle Number(s)
-                  <span class="as-text">বাহনৰ নম্বৰ</span>
-                </td>
-                <td id="pdf-vehicleNumber">—</td>
-              </tr>
-              <tr>
-                <td class="label-col">
-                  Driver Name &amp; Phone
-                  <span class="as-text">চালকৰ নাম আৰু ফোন নম্বৰ</span>
-                </td>
-                <td style="height: 26px;"></td>
-              </tr>
-              <tr>
-                <td class="label-col">
-                  Sound System / Loudspeaker Used?
-                  <span class="as-text">শব্দযন্ত্ৰ / লাউডস্পীকাৰ ব্যৱহাৰ</span>
-                </td>
-                <td>[ &nbsp; ] Yes (হয়) &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] No (নহয়)</td>
-              </tr>
-            </table>
+            <div id="pdf-vehiclesContainer"></div>
           </section>
 
           <!-- Section D -->
           <section class="pdf-section">
             <div class="pdf-section-title">
-              D. List of Participants (অংশগ্ৰহণকাৰীসকলৰ তালিকা) — <span id="pdf-partHeadingCount">0</span> + 2 Blank Rows
+              D. List of Participants / Members (অংশগ্ৰহণকাৰী / সদস্যসকলৰ তালিকা)
             </div>
             <table class="form-table">
               <thead>
                 <tr>
-                  <th style="width: 10%;">Sl.<span class="as-text">ক্ৰমিক</span></th>
-                  <th style="width: 46%;">Full Name<span class="as-text">সম্পূৰ্ণ নাম</span></th>
-                  <th style="width: 16%;">Age / Gender<span class="as-text">বয়স / লিংগ</span></th>
-                  <th style="width: 28%;">Contact Number<span class="as-text">যোগাযোগ নম্বৰ</span></th>
+                  <th style="width: 12%;">Sl.<span class="as-text">ক্ৰমিক</span></th>
+                  <th style="width: 52%;">Full Name<span class="as-text">সম্পূৰ্ণ নাম</span></th>
+                  <th style="width: 18%;">Gender<span class="as-text">লিংগ</span></th>
+                  <th style="width: 18%;">Age<span class="as-text">বয়স</span></th>
                 </tr>
               </thead>
               <tbody id="pdf-participantsBody"></tbody>
@@ -1167,71 +1356,44 @@
                 </td>
               </tr>
             </table>
-            <div class="office-use">
-              <strong>FOR OFFICE USE ONLY (কেৱল কাৰ্যালয়ৰ ব্যৱহাৰৰ বাবে):</strong>
-              <div style="margin-top: 6px;">Permission Status: [ &nbsp; ] Approved &nbsp;&nbsp; [ &nbsp; ] Rejected &nbsp;&nbsp; Ref No.: ________________________</div>
-              <div style="margin-top: 6px;">Signature &amp; Seal of Issuing Authority: ____________________________________________</div>
-            </div>
           </section>
 
           <!-- Separate SOP Pages -->
           <section class="sop-page-break">
-            <div class="doc-header" style="margin-bottom: 10px;">
-              <h1 style="font-size: 12.5pt;">Standard Operating Procedure (SOP) Details</h1>
-              <div class="assamese-title" style="font-size: 11pt;">মানক কাৰ্যপ্ৰণালী (SOP) আৰু নিৰ্দেশনাৱলী</div>
+            <div class="sop-official-header">
+              <p class="dept-line">GOVERNMENT OF ASSAM<br />TRANSPORT DEPARTMENT</p>
+              <p class="sop-main-title">
+                STANDARD OPERATING PROCEDURE (SOP) FOR PICNIC<br />
+                PARTIES AND ROAD SAFETY DURING THE PICNIC SEASON
+              </p>
             </div>
 
-            <ol class="sop-list">
-              <li>
-                <strong>Prior Written Permission:</strong> Picnic organizers must obtain prior permission from the competent local authority / police station before the scheduled date.
-                <span class="as-rule">বনভোজ আয়োজনৰ পূৰ্বে সংশ্লিষ্ট কৰ্তৃপক্ষ / আৰক্ষী থানাৰ পৰা আগতীয়া লিখিত অনুমতি লোৱাটো বাধ্যতামূলক।</span>
-              </li>
-              <li>
-                <strong>Valid Participant List:</strong> Maintain an accurate list of all participants with valid contact numbers and carry a copy at the venue.
-                <span class="as-rule">সকলো অংশগ্ৰহণকাৰীৰ সঠিক নাম আৰু ফোন নম্বৰৰ তালিকা বনভোজস্থলীত লগত ৰাখিব লাগিব।</span>
-              </li>
-              <li>
-                <strong>Noise &amp; Loudspeaker Limits:</strong> Sound systems/DJs must strictly adhere to permissible decibel limits and be turned off before the prescribed cut-off time.
-                <span class="as-rule">শব্দযন্ত্ৰ / ডিজে নিৰ্ধাৰিত ডেচিবেল সীমাৰ ভিতৰত ব্যৱহাৰ কৰিব লাগিব আৰু সময়সীমাৰ পূৰ্বে বন্ধ কৰিব লাগিব।</span>
-              </li>
-              <li>
-                <strong>Prohibition of Intoxicants:</strong> Consumption of alcohol or any banned narcotic substances at public picnic spots is strictly prohibited.
-                <span class="as-rule">ৰাজহুৱা বনভোজস্থলীত সুৰা বা যিকোনো নিষিদ্ধ নিচাজাতীয় দ্ৰব্য সেৱন কঠোৰভাৱে নিষিদ্ধ।</span>
-              </li>
-              <li>
-                <strong>No Single-Use Plastic &amp; Littering:</strong> Organizers must ensure zero littering, avoid single-use plastics, and properly dispose of all waste in designated bins.
-                <span class="as-rule">একবাৰ ব্যৱহাৰযোগ্য প্লাষ্টিক পৰিহাৰ কৰিব লাগিব আৰু আৱৰ্জনাসমূহ নিৰ্ধাৰিত ডাষ্টবিনত পেলাব লাগিব।</span>
-              </li>
-              <li>
-                <strong>Road &amp; Vehicle Safety:</strong> Vehicles must carry valid registration, fitness, and insurance documents. Overloading and reckless driving are strictly barred.
-                <span class="as-rule">বাহনসমূহৰ বৈধ নথিপত্ৰ থাকিব লাগিব। অতিৰিক্ত যাত্ৰী উঠোৱা আৰু বিপজ্জনকভাৱে গাড়ী চলোৱা নিষিদ্ধ।</span>
-              </li>
-              <li>
-                <strong>Water Body &amp; Forest Safety:</strong> Avoid entering deep or restricted water bodies and do not disturb wildlife or light open fires in forest zones.
-                <span class="as-rule">গভীৰ বা নিষিদ্ধ জলাশয়ত নামিব নালাগে আৰু বন্যপ্ৰাণীৰ ক্ষতি বা অৰণ্যত জুই জ্বলোৱা নিষিদ্ধ।</span>
-              </li>
-              <li>
-                <strong>Emergency Readiness:</strong> Keep a basic first-aid kit and note the contact numbers of the nearest police station, ambulance, and fire service.
-                <span class="as-rule">প্ৰাথমিক চিকিৎসাৰ সঁজুলি লগত ৰাখিব আৰু ওচৰৰ আৰক্ষী থানা, এম্বুলেন্স আৰু অগ্নিনিৰ্বাপক বাহিনীৰ নম্বৰ সংৰক্ষণ কৰিব।</span>
-              </li>
-              <li>
-                <strong>Time Adherence:</strong> Vacate the picnic spot promptly before sunset or the time limit mentioned in the permission letter.
-                <span class="as-rule">সূৰ্যাস্তৰ পূৰ্বে বা অনুমতি পত্ৰত উল্লেখ কৰা সময়সীমাৰ ভিতৰত বনভোজস্থলী ত্যাগ কৰিব লাগিব।</span>
-              </li>
-              <li>
-                <strong>Liability &amp; Compliance:</strong> The organizer shall be held responsible for any violation of law, public nuisance, or damage to public/private property.
-                <span class="as-rule">আইন উলংঘন, ৰাজহুৱা অসুবিধা বা সম্পত্তিৰ ক্ষতি হ’লে আয়োজক দায়ী থাকিব।</span>
-              </li>
+            <ol class="sop-list" style="font-size: 9.5pt; line-height: 1.5; margin-top: 12px;">
+              <li style="margin-bottom: 9px;">This SOP shall apply throughout Assam during the picnic season until the online portal for picnic-related applications becomes fully operational.</li>
+              <li style="margin-bottom: 9px;">The group leader or organizer of every picnic party shall submit a written application by way of prior intimation to the local police station having jurisdiction over the place of departure <strong>at least five days before the scheduled picnic date.</strong></li>
+              <li style="margin-bottom: 9px;">The application shall specify the picnic destination, date, number of participants, vehicle registration number(s), name and contact details of the driver(s), scheduled time of departure and expected time of return, along with the contact number of the organizer.</li>
+              <li style="margin-bottom: 9px;">Picnic parties shall not commence their journey before 6:00 AM and shall return to their respective places of departure by 8:00 PM on the same day.</li>
+              <li style="margin-bottom: 9px;">The picnic destination should ordinarily be within two hours of driving time from the place of departure.</li>
+              <li style="margin-bottom: 9px;">The organizer shall ensure that vehicles used for the journey have valid statutory documents, including fitness certificates and permits wherever applicable, and are driven by persons holding valid driving licenses.</li>
+              <li style="margin-bottom: 9px;">Drivers shall not drive under the influence of alcohol or intoxicating substances, exceed prescribed speed limits or use handheld mobile phones while driving. Overloading, carriage of standing passengers and unauthorized carriage of passengers in goods vehicles shall not be permitted.</li>
+              <li style="margin-bottom: 9px;">The local police shall maintain necessary vigil at popular picnic spots and take appropriate measures to maintain law and order, prevent untoward incidents and ensure the safety of visitors.</li>
+              <li style="margin-bottom: 9px;">Transport and traffic police officials shall conduct necessary checks en route, particularly for drunken driving, overloading and carriage of standing passengers, and take action in accordance with applicable laws.</li>
+              <li style="margin-bottom: 9px;">Organizers are advised to carry a first-aid kit, avoid unsafe water bodies and other hazardous locations, and contact the emergency helpline 112 or ambulance service 108 in case of an emergency.</li>
             </ol>
 
-            <div class="public-info-box">
-              <h3>Public Information (ৰাজহুৱা জাননী)</h3>
-              <p style="margin: 0 0 6px;">
-                This form is prepared for convenient browser filling prior to submission to local authorities. Approval is solely at the discretion of the concerned District Administration / Police Station. Carry a printed copy of the approved permission along with valid photo ID during travel.
+            <div class="sop-public-info-card">
+              <h3>Public Information / ৰাজহুৱা জাননী</h3>
+              <p>
+                Applicants are advised to verify any latest updates or local modifications to this SOP with the Transport Department, Government of Assam, or the concerned local Police Station before departure.
               </p>
-              <p style="margin: 0;">
-                স্থানীয় কৰ্তৃপক্ষৰ ওচৰত দাখিল কৰাৰ পূৰ্বে সুবিধাৰ বাবে এই প্ৰপত্ৰখন প্ৰস্তুত কৰা হৈছে। অনুমতি প্ৰদান সম্পূৰ্ণৰূপে সংশ্লিষ্ট জিলা প্ৰশাসন / আৰক্ষী থানাৰ সিদ্ধান্তৰ ওপৰত নিৰ্ভৰশীল। যাত্ৰাৰ সময়ত অনুমোদিত অনুমতি পত্ৰৰ ছপা কপি আৰু বৈধ পৰিচয় পত্ৰ লগত ৰাখিব।
+              <p>
+                যাত্ৰা আৰম্ভৰ পূৰ্বে এই মানক পৰিচালনা পদ্ধতি (SOP)-ৰ যিকোনো শেহতীয়া সংশোধন বা স্থানীয় নিৰ্দেশনা অসম চৰকাৰৰ পৰিবহণ বিভাগ অথবা সংশ্লিষ্ট স্থানীয় আৰক্ষী থানাৰ পৰা নিশ্চিত কৰি ল'বলৈ আবেদনকাৰীসকলক পৰামৰ্শ দিয়া হৈছে।
               </p>
+            </div>
+
+            <div class="sop-contact-footer">
+              <span>Website: https://transport.assam.gov.in</span>
+              <span>Email ID: transport-department@assam.gov.in</span>
             </div>
           </section>
         </article>
@@ -1253,14 +1415,13 @@
   <script>
     const FIRST_NAME_RE = /^[A-Za-z]{3,}$/;
     const LAST_NAME_RE = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
-    const SHARE_TEXT = "Download the Picnic Form\nhttps://sites.google.com/view/grammatical-/more/more-products";
 
     const el = (id) => document.getElementById(id);
 
     const firstNameInput = el("firstName");
     const lastNameInput = el("lastName");
     const totalParticipantsInput = el("totalParticipants");
-    const vehicleNumberInput = el("vehicleNumber");
+    const vehicleCountInput = el("vehicleCount");
     const sopAgreeCheckbox = el("sopAgree");
     const sopCheckboxLabel = el("sopCheckboxLabel");
     const openSopBtn = el("openSopBtn");
@@ -1285,7 +1446,7 @@
       firstName: false,
       lastName: false,
       totalParticipants: false,
-      vehicleNumber: false
+      vehicleCount: false
     };
 
     function validateFirstName(val) {
@@ -1316,7 +1477,7 @@
 
     function validateTotalParticipants(val) {
       const trimmed = String(val).trim();
-      if (!trimmed) return { valid: false, msg: "Total number of participants is required." };
+      if (!trimmed) return { valid: false, msg: "Total number of members is required." };
       const num = Number(trimmed);
       if (!Number.isInteger(num) || num < 1 || num > 500) {
         return { valid: false, msg: "Enter a whole number between 1 and 500." };
@@ -1324,9 +1485,12 @@
       return { valid: true, msg: "" };
     }
 
-    function validateVehicleNumber(val) {
-      if (!String(val).trim()) {
-        return { valid: false, msg: "Vehicle Number is required." };
+    function validateVehicleCount(val) {
+      const trimmed = String(val).trim();
+      if (!trimmed) return { valid: false, msg: "Number of vehicles is required." };
+      const num = Number(trimmed);
+      if (!Number.isInteger(num) || num < 1 || num > 20) {
+        return { valid: false, msg: "Enter a whole number between 1 and 20." };
       }
       return { valid: true, msg: "" };
     }
@@ -1348,18 +1512,18 @@
       const rFirst = validateFirstName(firstNameInput.value);
       const rLast = validateLastName(lastNameInput.value);
       const rCount = validateTotalParticipants(totalParticipantsInput.value);
-      const rVehicle = validateVehicleNumber(vehicleNumberInput.value);
+      const rVehicles = validateVehicleCount(vehicleCountInput.value);
 
       applyErrorState(firstNameInput, "err-firstName", rFirst, touched.firstName);
       applyErrorState(lastNameInput, "err-lastName", rLast, touched.lastName);
       applyErrorState(totalParticipantsInput, "err-totalParticipants", rCount, touched.totalParticipants);
-      applyErrorState(vehicleNumberInput, "err-vehicleNumber", rVehicle, touched.vehicleNumber);
+      applyErrorState(vehicleCountInput, "err-vehicleCount", rVehicles, touched.vehicleCount);
 
       const allValid =
         rFirst.valid &&
         rLast.valid &&
         rCount.valid &&
-        rVehicle.valid &&
+        rVehicles.valid &&
         sopAgreeCheckbox.checked;
 
       generatePdfBtn.disabled = !allValid;
@@ -1377,8 +1541,8 @@
       touched.totalParticipants = true;
       updateFormValidity();
     });
-    vehicleNumberInput.addEventListener("input", () => {
-      touched.vehicleNumber = true;
+    vehicleCountInput.addEventListener("input", () => {
+      touched.vehicleCount = true;
       updateFormValidity();
     });
     sopAgreeCheckbox.addEventListener("change", updateFormValidity);
@@ -1402,7 +1566,6 @@
         confirmSopReadBtn.disabled = true;
         confirmSopReadBtn.textContent = "Scroll to bottom to unlock";
         scrollNotice.textContent = "Please scroll down to the bottom of Rules 1–10 & Public Information to unlock the agreement button.";
-        // Handle tall desktop screens where no scrollbar appears
         setTimeout(checkSopScroll, 50);
       } else {
         confirmSopReadBtn.disabled = false;
@@ -1436,27 +1599,59 @@
     function populatePdfPreview() {
       const firstName = firstNameInput.value; // exact capitalization preserved
       const lastName = lastNameInput.value;   // exact capitalization & single spaces preserved
-      const count = parseInt(totalParticipantsInput.value, 10);
-      const vehicle = vehicleNumberInput.value.trim();
+      const memberCount = parseInt(totalParticipantsInput.value, 10);
+      const vehicleCount = parseInt(vehicleCountInput.value, 10);
 
       el("pdf-firstName").textContent = firstName;
       el("pdf-lastName").textContent = lastName;
-      el("pdf-totalParticipants").textContent = count;
-      el("pdf-partHeadingCount").textContent = count;
-      el("pdf-vehicleNumber").textContent = vehicle;
+      el("pdf-totalParticipants").textContent = memberCount;
 
+      // Dynamic Vehicle Cards (one card per vehicle)
+      const vehiclesContainer = el("pdf-vehiclesContainer");
+      vehiclesContainer.innerHTML = "";
+      for (let v = 1; v <= vehicleCount; v++) {
+        const card = document.createElement("div");
+        card.className = "vehicle-subtable";
+        card.innerHTML = `
+          ${vehicleCount > 1 ? `<div class="vehicle-sub-header">Vehicle ${v} (বাহন ${v})</div>` : ""}
+          <table class="form-table">
+            <tr>
+              <td class="label-col">
+                Vehicle Number
+                <span class="as-text">বাহনৰ নম্বৰ</span>
+              </td>
+              <td style="height: 26px;"></td>
+            </tr>
+            <tr>
+              <td class="label-col">
+                Driver Name
+                <span class="as-text">চালকৰ নাম</span>
+              </td>
+              <td style="height: 26px;"></td>
+            </tr>
+            <tr>
+              <td class="label-col">
+                Driver Phone Number
+                <span class="as-text">চালকৰ ফোন নম্বৰ</span>
+              </td>
+              <td style="height: 26px;"></td>
+            </tr>
+          </table>
+        `;
+        vehiclesContainer.appendChild(card);
+      }
+
+      // Dynamic Participants / Members Table (exact count + 2 blank unnumbered rows)
       const tbody = el("pdf-participantsBody");
       tbody.innerHTML = "";
 
-      // Exact saved count numbered rows
-      for (let i = 1; i <= count; i++) {
+      for (let i = 1; i <= memberCount; i++) {
         const tr = document.createElement("tr");
         tr.className = "blank-row";
         tr.innerHTML = `<td>${i}</td><td></td><td></td><td></td>`;
         tbody.appendChild(tr);
       }
 
-      // Plus 2 blank extra unnumbered write-in rows
       for (let j = 0; j < 2; j++) {
         const blankTr = document.createElement("tr");
         blankTr.className = "blank-row";
@@ -1488,7 +1683,7 @@
         firstName: true,
         lastName: true,
         totalParticipants: true,
-        vehicleNumber: true
+        vehicleCount: true
       };
       updateFormValidity();
       if (generatePdfBtn.disabled) return;
@@ -1535,7 +1730,6 @@
           if (err && err.name === "AbortError") return;
         }
       }
-      // Desktop / fallback clipboard copy
       try {
         await navigator.clipboard.writeText(shareData.text);
         showToast("Share link copied to clipboard!");
